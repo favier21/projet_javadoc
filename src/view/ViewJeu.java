@@ -6,12 +6,31 @@ import util.Observer;
 import java.awt.*;
 import javax.swing.*;
 
+/**
+ * Classe représentant la vue du pattern MVC
+ * @author Nicolas Galot
+ */
 public class ViewJeu extends JPanel implements Observer {
 
+    /**
+     * Modele du pattern MVC
+     */
     private final ModeleJeu modele;
+
+    /**
+     * Selector pour choisir la forme a dessiner
+     */
     private final JComboBox<String> selector;
+
+    /**
+     * Bouton pour afficher le score
+     */
     private final JButton boutonFin;
 
+    /**
+     * Constructeur de la classe
+     * @param modele Modele a écouter
+     */
     public ViewJeu(ModeleJeu modele) {
         this.modele = modele;
         modele.addObserver(this);
@@ -31,6 +50,9 @@ public class ViewJeu extends JPanel implements Observer {
 
     }
 
+    /**
+     * Méthode qui affiche les différentes Formes
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -39,15 +61,27 @@ public class ViewJeu extends JPanel implements Observer {
         }
     }
     
+    /**
+     * Méthode qui met a jour l'affichage  quand il est appelé
+     * @see util.ObservableCustom#notifyObservers()
+     */
     @Override
     public void update() {
         repaint();
     }
     
+    /**
+     * Getter du selector
+     * @return le selecteur pour le choix de la forme a dessiner
+     */
     public JComboBox<String> getSelector() {
         return this.selector;
     }
 
+    /**
+     * Getter du bouton Fin
+     * @return le bouton fin
+     */
     public JButton getBoutonFin() {
         return boutonFin;
     }
