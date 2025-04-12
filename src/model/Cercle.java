@@ -25,6 +25,14 @@ public class Cercle extends Forme {
         super(x, y, couleur);
         this.rayon = rayon;
     }
+    
+    /**
+     * Getter du rayon du cercle
+     * @return le rayon du cercle
+     */
+    public int getRayon() {
+        return this.rayon;
+    }
 
     /**
      * Méthode pour afficher la figure

@@ -34,6 +34,22 @@ public class RectangleForme extends Forme {
     }
 
     /**
+     * Getter de la largeur du rectangle
+     * @return la largueur du rectangle
+     */
+    public int getLargeur() {
+        return this.largeur;
+    }
+
+    /**
+     * Getter de la longueur du rectangle
+     * @return la longueur du rectangle
+     */
+    public int getLongueur() {
+        return this.longueur;
+    }
+
+    /**
      * Méthode pour afficher la figure
      */
     @Override

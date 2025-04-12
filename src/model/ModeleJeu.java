@@ -106,9 +106,53 @@ public class ModeleJeu extends ObservableCustom {
         return null;
     }
     
+    /**
+     * Méthode qui renvoie le score obtenu durant la manche, en fonction de la position de la forme et de sa taille
+     * @return le score obtenu sur ce round
+     */
     public int evaluate() {
-        return 0;
-        // TODO : faire une fonction d'évaluation des formes
+        int scoreTotal = 0;
+        int nb = Math.min(formesOriginales.size(), formesUser.size());
+        int mb = Math.max(formesOriginales.size(), formesUser.size());
+
+        for (int i = 0; i < nb; i++) {
+            Forme reference = formesOriginales.get(i);
+            Forme userForme = formesUser.get(i);
+            scoreTotal += evaluateForme(reference, userForme);
+        }
+        // test égualité ? Vrai : Faux
+        return scoreTotal / (mb == 0 ? 1 : mb);
+    }
+
+
+    private int evaluateForme(Forme ref, Forme user) {
+        int note = 100;
+
+        int dx = ref.getX() - user.getX();
+        int dy = ref.getY() - user.getY();
+        double dist = Math.hypot(dx, dy);
+
+        if (dist > 100) {
+            note -= 50;
+        }
+        else {
+            note -= dist/2;
+        }
+
+        if (ref instanceof Cercle && user instanceof Cercle) {
+            int dr = Math.abs(((Cercle) ref).getRayon() - ((Cercle) user).getRayon());
+            note -= dr;
+        }
+
+        if (ref instanceof RectangleForme && user instanceof RectangleForme) {
+            int dw = Math.abs(((RectangleForme) ref).getLargeur() - ((RectangleForme) ref).getLargeur());
+            int dh = Math.abs(((RectangleForme) ref).getLongueur() - ((RectangleForme) ref).getLongueur());
+            note -= (dw + dh) / 2;
+
+        }
+
+        return Math.max(0, note);
+        
     }
 
     /**
