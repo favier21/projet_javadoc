@@ -64,7 +64,7 @@
 <!-- Create application JAR file -->
 <jar jarfile="${dist.home}/${app.fullname}.jar" basedir="${build.home}">
 <manifest>
-<attribute name="Main-Class" value="Main"/>
+<attribute name="Main-Class" value="Play"/>
 <!--
  <attribute name="Class-Path" value="xxxxx.jar" /> 
 -->

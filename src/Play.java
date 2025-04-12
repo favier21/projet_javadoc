@@ -7,7 +7,7 @@ import view.*;
 // import util.*;
 
 
-public class Main{
+public class Play{
     public static void main(String[] args) {
 
         ModeleJeu modele = new ModeleJeu();

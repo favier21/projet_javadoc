@@ -9,16 +9,48 @@ import java.util.*;
 import javax.swing.*;
 
 
+/**
+ * Class qui permet de controler le jeu
+ * @author Nicolas Galot
+ */
 public class ControllerJeu {
 
+    /**
+     * Modele du jeu
+     */
     private final ModeleJeu modele;
+    
+    /**
+     * Vue du jeu
+     */
     private final ViewJeu vue;
+
+    /**
+     * Forme a dessiner (click droit quand c'est au tour de l'utilisateur)
+     */
     private Class<? extends Forme> formeSelected = Cercle.class;
 
+    /**
+     * Forme séléctionné (drag and drop quand c'est au tour de l'utilisateur)
+     */
     private Forme selectionedForme;
-    private int offsetX, offsetY;
+
+    /**
+     * Différence entre le x de la position initiale et le x durant et suite au drag and drop
+     */
+    private int offsetX;
+
+    /**
+     * Différence entre le y de la position initiale et le y durant et suite au drag and drop
+     */
+    private int offsetY;
 
 
+    /**
+     * Constructeur de la classe
+     * @param modele modele que le contrôleur 
+     * @param vue vue ou le controle s'effectue
+     */
     public ControllerJeu(ModeleJeu modele, ViewJeu vue) {
         this.modele = modele;
         this.vue = vue;
@@ -81,6 +113,9 @@ public class ControllerJeu {
         });
     }
 
+    /**
+     * Méthode qui démarre le jeu et qui lance l'affichage des formes a deviner
+     */
     public void startGame() {
         
         // TODO: le nombre de forme est hard codé mais on peut très facilement gérer, faut juste savoir si on en fait un nombre, fixé ou aléa
@@ -100,6 +135,13 @@ public class ControllerJeu {
     }
 
 
+    /**
+     * Méthode qui créer et affiche les Forme généré
+     * @param type Forme a dessiner 
+     * @param x abscisse de la position de la forme
+     * @param y ordonnée de la position de la forme
+     * @return la Forme créee
+     */
     private Forme createTypedForme(Class<? extends Forme> type, int x, int y) {
         if (type.equals(Cercle.class)) {
             return new Cercle(x, y, 20, Color.RED);
