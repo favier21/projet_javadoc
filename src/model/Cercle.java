@@ -26,5 +26,5 @@ public class Cercle extends Forme {
         return (this.x == c.x && this.y == c.y && this.rayon == c.rayon && this.couleur.equals(c.couleur));
     }
     
-    
+
 }

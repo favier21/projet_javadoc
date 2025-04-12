@@ -8,12 +8,21 @@ import javax.swing.*;
 
 public class ViewJeu extends JPanel implements Observer {
 
-    public final ModeleJeu modele;
+    private final ModeleJeu modele;
+    private final JComboBox<String> selector;
+    
 
     public ViewJeu(ModeleJeu modele) {
         this.modele = modele;
         modele.addObserver(this);
+
         setPreferredSize(new Dimension(800, 600));
+        setLayout(null);
+
+        selector = new JComboBox<>(new String[]{"Cercle", "Rectangle"});
+        selector.setBounds(10, 10, 100, 25);
+        add(selector);
+
     }
 
     @Override
@@ -29,5 +38,8 @@ public class ViewJeu extends JPanel implements Observer {
         repaint();
     }
     
+    public JComboBox<String> getSelector() {
+        return this.selector;
+    }
 
 }

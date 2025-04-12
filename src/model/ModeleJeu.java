@@ -19,6 +19,27 @@ public class ModeleJeu extends ObservableCustom {
         notifyObservers();
     }
 
+    // TODO: à revoir, vu que ça ne fonctionne pas comme je le veux maison rentre bien dedans, 
+    // faudra revoir pour supprimer quand on a la souris sur la forme, et non dans son radius, et éviter de faire pour chaque cas de forme
+    public void deleteForme(int x, int y) {
+        System.out.println("on rentre bien dans la fonction supprimer, avec les coords " + x + " et " + y);
+        Forme toDeletForme = null;
+        for (Forme f : formesUser) {
+
+            // TODO: ajouter le moyen de ne supprimer que la forme sélectionné
+            double dist = Math.hypot(x - f.x, y - f.y);
+            if (dist <= 5000) {
+                toDeletForme = f;
+                break;
+            }
+            if (toDeletForme != null) {
+                formesUser.remove(toDeletForme);
+                notifyObservers();
+            }
+        }
+
+    }
+
     public void endShow() {
         showFormes = false;
         notifyObservers();

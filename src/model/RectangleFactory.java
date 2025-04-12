@@ -25,7 +25,7 @@ public class RectangleFactory implements FormeFactory {
 
         
         
-        return new Rectangle(x, y, longueur, largeur, couleur);
+        return new RectangleForme(x, y, longueur, largeur, couleur);
     }
     
 }

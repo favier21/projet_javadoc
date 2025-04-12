@@ -76,7 +76,7 @@
 -->
 <target name="javadoc" depends="compile" description="Create Javadoc API documentation">
 <mkdir dir="${dist.home}/docs/api"/>
-<javadoc sourcepath="${basedir}/" destdir="${dist.home}/docs/api" packagenames="*">
+<javadoc sourcepath="${src.home}/" destdir="${dist.home}/docs/api" packagenames="*">
 <classpath>
 <fileset dir="${lib.home}">
 <include name="**/*.jar"/>

@@ -5,8 +5,7 @@ import view.*;
 
 import java.awt.*;
 import java.awt.event.*;
-import java.util.ArrayList;
-
+import java.util.*;
 import javax.swing.*;
 
 
@@ -14,6 +13,8 @@ public class ControllerJeu {
 
     private final ModeleJeu modele;
     private final ViewJeu vue;
+    private Class<? extends Forme> formeSelected = Cercle.class;
+
 
     public ControllerJeu(ModeleJeu modele, ViewJeu vue) {
         this.modele = modele;
@@ -23,11 +24,27 @@ public class ControllerJeu {
             @Override
             public void mouseClicked(MouseEvent e) {
 
-                // TODO: faire en sorte que l'on puisse faire des formes différentes, et pas que de cercles
-                // pour l'instant c'est que des cercles pour tester
-                Forme f = new Cercle(e.getX(), e.getY(), 20, Color.RED);
+                if (SwingUtilities.isLeftMouseButton(e)) {
+                    Forme f =  createTypedForme(formeSelected, e.getX(), e.getY());
+                    // Forme f = new Cercle(e.getX(), e.getY(), 20, Color.RED);
+                    modele.addFormesUser(f);
+                }
+                // TODO: à revoir pour les suppression de formes
+                else if (SwingUtilities.isRightMouseButton(e)) {
+                    modele.deleteForme(e.getX(), e.getY());
+                }
+            }
+        });
 
-                modele.addFormesUser(f);
+        // Gérer la sélection des types de forme
+        vue.getSelector().addActionListener(e -> {
+            String selectedString = (String) vue.getSelector().getSelectedItem();
+            if (selectedString.equals("Cercle")) {
+                formeSelected = Cercle.class;
+            }
+            else if (selectedString.equals("Rectangle")) {
+                // oui c'est moche, mais en même temps il pensait que c'était le rectangle d'un des import, donc faudrait voir pour changer le nom de class
+                formeSelected = RectangleForme.class;
             }
         });
     }
@@ -47,7 +64,21 @@ public class ControllerJeu {
         modele.generateFormes(factorieAlea, 5);
 
         // TODO: gérer le timer pour éviter que ce soit hard codded
-        new Timer(10000, e -> modele.endShow()).start();
+        new javax.swing.Timer(10000, e -> modele.endShow()).start();
     }
+
+
+    private Forme createTypedForme(Class<? extends Forme> type, int x, int y) {
+        if (type.equals(Cercle.class)) {
+            return new Cercle(x, y, 20, Color.RED);
+        }
+        else if (type.equals(RectangleForme.class)) {
+            return new RectangleForme(x, y, 40, 60, Color.RED);
+        }
+        return null;
+    }
+
+
+
 
 }

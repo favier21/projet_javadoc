@@ -3,11 +3,11 @@ package model;
 import java.awt.Color;
 import java.awt.Graphics;
 
-public class Rectangle extends Forme {
+public class RectangleForme extends Forme {
 
     private int longueur, largeur;
 
-    public Rectangle(int x, int y, int longueur, int largeur, Color couleur) {
+    public RectangleForme(int x, int y, int longueur, int largeur, Color couleur) {
         super(x, y, couleur);
         this.longueur = longueur;
         this.largeur = largeur;
