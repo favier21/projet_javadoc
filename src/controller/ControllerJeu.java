@@ -32,7 +32,6 @@ public class ControllerJeu {
                     // Forme f = new Cercle(e.getX(), e.getY(), 20, Color.RED);
                     modele.addFormesUser(f);
                 }
-                // TODO: à revoir pour les suppression de formes
                 else if (SwingUtilities.isRightMouseButton(e)) {
                     modele.deleteForme(e.getX(), e.getY());
                 }
@@ -72,9 +71,13 @@ public class ControllerJeu {
                 formeSelected = Cercle.class;
             }
             else if (selectedString.equals("Rectangle")) {
-                // oui c'est moche, mais en même temps il pensait que c'était le rectangle d'un des import, donc faudrait voir pour changer le nom de class
                 formeSelected = RectangleForme.class;
             }
+        });
+
+        vue.getBoutonFin().addActionListener(e -> {
+            double score = modele.evaluate();
+            JOptionPane.showMessageDialog(null, "Score de la manche :" + score + "/ 100");
         });
     }
 
