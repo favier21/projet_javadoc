@@ -26,7 +26,7 @@ public class ControllerJeu {
     private final ViewJeu vue;
 
     /**
-     * Forme a dessiner (click droit quand c'est au tour de l'utilisateur)
+     * Forme a dessiner, click gauche pour poser la forme choisie
      */
     private Class<? extends Forme> formeSelected = Cercle.class;
 
@@ -108,30 +108,45 @@ public class ControllerJeu {
         });
 
         vue.getBoutonFin().addActionListener(e -> {
-            double score = modele.evaluate();
+            double score = modele.finishRound();
             JOptionPane.showMessageDialog(null, "Score de la manche :" + score + "/ 100");
+
+            if (modele.isLastRound()) {
+                double average = modele.averageScore();
+                JOptionPane.showMessageDialog(null, "Partie terminée. Score moyen : " + average + " / 100");
+            }
+            else {
+                launchRound();
+            }
         });
     }
 
     /**
-     * Méthode qui démarre le jeu et qui lance l'affichage des formes a deviner
+     * Méthode pour lancer la partie
      */
     public void startGame() {
-        
-        // TODO: le nombre de forme est hard codé mais on peut très facilement gérer, faut juste savoir si on en fait un nombre, fixé ou aléa
-        // FormeFactory factory = new CercleFactory();
-        // modele.generateFormes(factory, 5);
-        
+        launchRound();
+    }
+
+    /**
+     * Méthode qui lance une manche et qui lance l'affichage des formes a deviner
+     */
+    public void launchRound() {
         
         // TODO: je sais que y a un moyen de le faire avec une class enumerate, pour éviter de devoir toujours faire ça ici en hard
         ArrayList<FormeFactory> factories = new ArrayList<>();
         factories.add(new RectangleFactory());
         factories.add(new CercleFactory());
         FormeFactory factorieAlea = new FormeFactoryAlea(factories);
-        modele.generateFormes(factorieAlea, 5);
+        // TODO: le nombre de forme est hard codé mais on peut très facilement gérer, faut juste savoir si on en fait un nombre, fixé ou aléa
+        modele.newRound(factorieAlea, 5);
 
         // TODO: gérer le timer pour éviter que ce soit hard codded, et ajouter un bouton pour le start
-        new javax.swing.Timer(10000, e -> modele.endShow()).start();
+        new javax.swing.Timer(6000, e -> {
+            modele.endShow();
+            vue.repaint();
+
+        }).start();
     }
 
 

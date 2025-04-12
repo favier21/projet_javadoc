@@ -25,6 +25,10 @@ public class ModeleJeu extends ObservableCustom {
      */
     private boolean showFormes = true;
 
+    private final List<Double> scores = new ArrayList<>();
+    private int currentTurn = 0;
+    private int nbManches = 3;
+
     /**
      * Méthode qui génère les Formes Originales du tour
      * @param factory Factory utilisé pour créer les formes
@@ -39,8 +43,6 @@ public class ModeleJeu extends ObservableCustom {
         notifyObservers();
     }
 
-    // TODO: à revoir, vu que ça ne fonctionne pas comme je le veux maison rentre bien dedans, 
-    // faudra revoir pour supprimer quand on a la souris sur la forme, et non dans son radius, et éviter de faire pour chaque cas de forme
     /**
      * Méthode pour supprimer la forme qui se trouve aux coordonnéens donnée en argument
      * @param x abscisse du point ou il faut supprimer la forme
@@ -51,7 +53,7 @@ public class ModeleJeu extends ObservableCustom {
         Forme toDeletForme = null;
         for (Forme f : formesUser) {
 
-            // TODO: ajouter le moyen de ne supprimer que la forme sélectionné
+            // TODO: ajouter le moyen de ne supprimer que la forme sélectionné sinon on laisse pour la figure la pros proche la plus récente
             double dist = Math.hypot(x - f.x, y - f.y);
             if (dist <= 50) {
                 toDeletForme = f;
@@ -115,6 +117,7 @@ public class ModeleJeu extends ObservableCustom {
         int nb = Math.min(formesOriginales.size(), formesUser.size());
         int mb = Math.max(formesOriginales.size(), formesUser.size());
 
+        // TODO: faut refaire cette... chose
         for (int i = 0; i < nb; i++) {
             Forme reference = formesOriginales.get(i);
             Forme userForme = formesUser.get(i);
@@ -161,5 +164,41 @@ public class ModeleJeu extends ObservableCustom {
     public void observerNotifier() {
         notifyObservers();
     }
+
+    public void setNbRounds(int n) {
+        this.nbManches = n;
+    }
+
+    public void newRound(FormeFactory factory, int nFormes) {
+        formesOriginales.clear();
+        formesUser.clear();
+        for (int i = 0; i < nFormes; i++) {
+            formesOriginales.add(factory.createForme());
+        }
+        showFormes = true;
+        observerNotifier();
+    }
+
+    public double finishRound() {
+        double score = evaluate();
+        scores.add(score);
+        currentTurn++;
+        return score;
+    }
+
+    public double averageScore() {
+        int n = scores.size();
+        double total = 0.;
+        for (int i = 0; i < n; i++) {
+            total += scores.get(i);
+        }
+        return total / n;
+    }
+
+    public boolean isLastRound() {
+        return currentTurn >= nbManches;
+    }
+
+
 
 }
