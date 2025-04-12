@@ -3,11 +3,23 @@ package model;
 import java.awt.*;
 import java.util.*;
 
+/**
+ * Factory pour créer des cercle de taille aléatoire
+ * @author Nicolas Galot
+ */
 public class CercleFactory implements FormeFactory {
 
+    /**
+     * Object Random pour avoir de l'aléatoire
+     */
     private final Random random = new Random();
 
     // TODO: hard codé par souscis de testing, mais faudra prendre les valeurs de la fenêtre ou faire en sorte qu'on le positionne où on veut
+    
+    /**
+     * Méthode pour créer un cercle de taille aléatoire avec un rayon minimal de 10 
+     * @return Un cercle de taille aléatoire
+     */
     @Override
     public Forme createForme() {
         int x = random.nextInt(700) + 50;

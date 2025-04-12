@@ -4,12 +4,32 @@ import util.*;
 
 import java.util.*;
 
+/**
+ * Classe Modèle pour utilisé le pattern MVC
+ * @author Nicolas Galot
+ */
 public class ModeleJeu extends ObservableCustom {
 
+    /**
+     * Liste des formes montrées au Joueur pour être mémorisée et les replacé
+     */
     private ArrayList<Forme> formesOriginales = new ArrayList<>();
+
+    /**
+     * Liste des formes placées par le Joueur
+     */
     private ArrayList<Forme> formesUser = new ArrayList<>();
+
+    /**
+     * Booléen représentant l'affichage des formes
+     */
     private boolean showFormes = true;
 
+    /**
+     * Méthode qui génère les Formes Originales du tour
+     * @param factory Factory utilisé pour créer les formes
+     * @param n Nombre de formes a créer
+     */
     public void generateFormes(FormeFactory factory, int n) {
         formesOriginales.clear();
         for (int i = 0; i < n; i++) {
@@ -21,6 +41,11 @@ public class ModeleJeu extends ObservableCustom {
 
     // TODO: à revoir, vu que ça ne fonctionne pas comme je le veux maison rentre bien dedans, 
     // faudra revoir pour supprimer quand on a la souris sur la forme, et non dans son radius, et éviter de faire pour chaque cas de forme
+    /**
+     * Méthode pour supprimer la forme qui se trouve aux coordonnéens donnée en argument
+     * @param x abscisse du point ou il faut supprimer la forme
+     * @param y ordonnées du point ou il faut supprimer la forme
+     */
     public void deleteForme(int x, int y) {
         System.out.println("on rentre bien dans la fonction supprimer, avec les coords " + x + " et " + y);
         Forme toDeletForme = null;
@@ -40,20 +65,37 @@ public class ModeleJeu extends ObservableCustom {
         
     }
 
+    /**
+     * Méthode pour arréter l'affichage des formes
+     */
     public void endShow() {
         showFormes = false;
         notifyObservers();
     }
 
+    /**
+     * Méthode pour ajouter des Formes à la liste des Formes placées par le Joueur
+     * @param f Nouvelle Forme a ajouter a la liste des Formes placées par le Joueur
+     */
     public void addFormesUser(Forme f) {
         formesUser.add(f);
         notifyObservers();
     }
 
+    /**
+     * Méthode qui renvoie la liste des Formes à afficher selon l'argument showFormes
+     * @return La liste des formes à afficher
+     */
     public ArrayList<Forme> getFormesShown() {
         return showFormes ? formesOriginales : formesUser;
     }
 
+    /**
+     * Méthode qui renvoie la Forme la première forme qui contient les coordonnées
+     * @param x abscisse des coordonnées 
+     * @param y ordonnées des coordonées
+     * @return La première Forme qui contient les coordonnées ou null si il n'y a aucune Forme a ces coordonnées
+     */
     public Forme getFormeUserNear(int x, int y) {
         for (int i = formesUser.size()-1; i >= 0; i--) {
             Forme f = formesUser.get(i);
@@ -69,6 +111,9 @@ public class ModeleJeu extends ObservableCustom {
         // TODO : faire une fonction d'évaluation des formes
     }
 
+    /**
+     * Méthode pour notifier aux autres observer
+     */
     public void observerNotifier() {
         notifyObservers();
     }
