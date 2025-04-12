@@ -10,13 +10,11 @@ Les endroits avec les TODO sont du code a faire ou revoir au strict minimum
 
 
 
-faire attention aux majuscules au début des nom de fichier
-ça venait de là le message de mauvaise implémentation ou je ne sais quoi dans le main (pour les prochaines fois Loïc)
-
-
 
 faire en sorte qu'on puisse ajouter et afficher autre chose que des cercles
 par exemple faire des boutons pour décider quelle forme choisir quand tu clic
 ou alors faire une sorte de rotation avec soit un bouton encore, soit clic droit (plus rotation je pense)
 
 
+ajouter un bouton pour start, pour permettre de lancer quand on le souhaite
+Faire attention à ne pas supprimer ce que le joueur aura déjà mis après le avoir déjà commencé, mais pas avant

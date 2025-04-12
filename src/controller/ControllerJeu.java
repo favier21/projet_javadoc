@@ -15,6 +15,9 @@ public class ControllerJeu {
     private final ViewJeu vue;
     private Class<? extends Forme> formeSelected = Cercle.class;
 
+    private Forme selectionedForme;
+    private int offsetX, offsetY;
+
 
     public ControllerJeu(ModeleJeu modele, ViewJeu vue) {
         this.modele = modele;
@@ -32,6 +35,32 @@ public class ControllerJeu {
                 // TODO: à revoir pour les suppression de formes
                 else if (SwingUtilities.isRightMouseButton(e)) {
                     modele.deleteForme(e.getX(), e.getY());
+                }
+            }
+
+            @Override
+            public void mousePressed(MouseEvent e) {
+                selectionedForme = modele.getFormeUserNear(e.getX(), e.getY());
+                if (selectionedForme != null) {
+                    offsetX = e.getX() - selectionedForme.getX();
+                    offsetY = e.getY() - selectionedForme.getY();
+                    modele.observerNotifier();
+                }
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent e) {
+                selectionedForme = null;
+            }
+        });
+
+        vue.addMouseMotionListener(new MouseAdapter() {
+            @Override
+            public void mouseDragged(MouseEvent e) {
+                if (selectionedForme != null) {
+                    selectionedForme.setX(e.getX() - offsetX);
+                    selectionedForme.setY(e.getY() - offsetY);
+                    modele.observerNotifier();
                 }
             }
         });
@@ -63,7 +92,7 @@ public class ControllerJeu {
         FormeFactory factorieAlea = new FormeFactoryAlea(factories);
         modele.generateFormes(factorieAlea, 5);
 
-        // TODO: gérer le timer pour éviter que ce soit hard codded
+        // TODO: gérer le timer pour éviter que ce soit hard codded, et ajouter un bouton pour le start
         new javax.swing.Timer(10000, e -> modele.endShow()).start();
     }
 
@@ -78,7 +107,6 @@ public class ControllerJeu {
         return null;
     }
 
-
-
+    
 
 }

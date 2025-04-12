@@ -28,16 +28,16 @@ public class ModeleJeu extends ObservableCustom {
 
             // TODO: ajouter le moyen de ne supprimer que la forme sélectionné
             double dist = Math.hypot(x - f.x, y - f.y);
-            if (dist <= 5000) {
+            if (dist <= 50) {
                 toDeletForme = f;
                 break;
             }
-            if (toDeletForme != null) {
-                formesUser.remove(toDeletForme);
-                notifyObservers();
-            }
         }
-
+        if (toDeletForme != null) {
+            formesUser.remove(toDeletForme);
+            notifyObservers();
+        }
+        
     }
 
     public void endShow() {
@@ -53,9 +53,24 @@ public class ModeleJeu extends ObservableCustom {
     public ArrayList<Forme> getFormesShown() {
         return showFormes ? formesOriginales : formesUser;
     }
+
+    public Forme getFormeUserNear(int x, int y) {
+        for (int i = formesUser.size()-1; i >= 0; i--) {
+            Forme f = formesUser.get(i);
+            if (f.contient(x, y)) {
+                return f;
+            }
+        }
+        return null;
+    }
     
     public int evaluate() {
         return 0;
         // TODO : faire une fonction d'évaluation des formes
     }
+
+    public void observerNotifier() {
+        notifyObservers();
+    }
+
 }

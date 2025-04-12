@@ -25,6 +25,11 @@ public class RectangleForme extends Forme {
         throw new UnsupportedOperationException("Unimplemented method 'estEgale'");
     }
 
+    @Override
+    public boolean contient(int px, int py) {
+        return (px >= x && py >= y && px <= x + largeur && py <= y + longueur);
+    }
+
     
     
 }

@@ -25,6 +25,12 @@ public class Cercle extends Forme {
         Cercle c = (Cercle) other;
         return (this.x == c.x && this.y == c.y && this.rayon == c.rayon && this.couleur.equals(c.couleur));
     }
-    
 
+    @Override
+    public boolean contient(int px, int py) {
+        double dist = Math.hypot(px - x, py - y);
+        return dist <= rayon;
+    }
+    
+    
 }
