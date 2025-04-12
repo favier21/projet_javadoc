@@ -49,7 +49,7 @@ public class ModeleJeu extends ObservableCustom {
      * @param y ordonnées du point ou il faut supprimer la forme
      */
     public void deleteForme(int x, int y) {
-        System.out.println("on rentre bien dans la fonction supprimer, avec les coords " + x + " et " + y);
+        // System.out.println("on rentre bien dans la fonction supprimer, avec les coords " + x + " et " + y);
         Forme toDeletForme = null;
         for (Forme f : formesUser) {
 
@@ -72,6 +72,7 @@ public class ModeleJeu extends ObservableCustom {
      */
     public void endShow() {
         showFormes = false;
+        formesUser.clear();
         notifyObservers();
     }
 
@@ -138,7 +139,7 @@ public class ModeleJeu extends ObservableCustom {
             }
             formesUserCopy.remove(fumax);
             scoreTotal += scoretmp;
-            System.out.println(scoreTotal);
+            // System.out.println(scoreTotal);
         }
         return scoreTotal / formesOriginales.size();
     }
@@ -194,6 +195,10 @@ public class ModeleJeu extends ObservableCustom {
      */
     public void observerNotifier() {
         notifyObservers();
+    }
+
+    public int getCurrentRound() {
+        return this.currentTurn;
     }
 
     public void setNbRounds(int n) {
