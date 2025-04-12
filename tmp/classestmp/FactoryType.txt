@@ -1,0 +1,9 @@
+package controller;
+
+import model.*;
+
+public enum FactoryType {
+    CercleFactory,
+    RectangleFactory
+    
+}
