@@ -83,12 +83,19 @@ public class Cercle extends Forme {
             if(other instanceof Cercle){
                 Cercle c = (Cercle) other;
                 double dist = Math.sqrt(Math.pow((c.x-this.x),2)+Math.pow((c.y-this.y),2));
-                double taille = c.rayon/this.rayon;
+                System.out.println(dist);
+                double taille = 0;
+                if(c.rayon>this.rayon){
+                    taille = this.rayon/c.rayon;
+                }
+                else{
+                    taille = c.rayon/this.rayon;
+                }
                 double midscore = 50*taille;
                 if (dist<50){
                     return (50-dist)+midscore;
                 }
-                return midscore;
+                return 0;
             }
             else{
                 return (double) 0;

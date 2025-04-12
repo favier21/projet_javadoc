@@ -108,9 +108,13 @@ public class ControllerJeu {
         });
 
         vue.getBoutonFin().addActionListener(e -> {
-            double score = modele.finishRound();
-            JOptionPane.showMessageDialog(null, "Score de la manche :" + score + "/ 100");
-
+            double score = modele.evaluate();
+            if(score == -1){
+                JOptionPane.showMessageDialog(null, "Impossivle veuiller mettre le même nombre de forme que les formes présentées");
+            }
+            else{
+                JOptionPane.showMessageDialog(null, "Score de la manche :" + score + "/ 100");
+            }
             if (modele.isLastRound()) {
                 double average = modele.averageScore();
                 JOptionPane.showMessageDialog(null, "Partie terminée. Score moyen : " + average + " / 100");

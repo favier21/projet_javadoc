@@ -112,51 +112,82 @@ public class ModeleJeu extends ObservableCustom {
      * Méthode qui renvoie le score obtenu durant la manche, en fonction de la position de la forme et de sa taille
      * @return le score obtenu sur ce round
      */
-    public int evaluate() {
-        int scoreTotal = 0;
-        int nb = Math.min(formesOriginales.size(), formesUser.size());
-        int mb = Math.max(formesOriginales.size(), formesUser.size());
-
-        // TODO: faut refaire cette... chose
-        for (int i = 0; i < nb; i++) {
-            Forme reference = formesOriginales.get(i);
-            Forme userForme = formesUser.get(i);
-            scoreTotal += evaluateForme(reference, userForme);
+     public double evaluate() {
+        if(formesUser.size()==0){
+            return 0;
         }
-        // test égualité ? Vrai : Faux
-        return scoreTotal / (mb == 0 ? 1 : mb);
+        // TODO : revoir pansement > bandage (hard codded nb forme)
+        if(formesUser.size()!=formesOriginales.size()){
+            return -1;
+        }
+        ArrayList<Forme> formesUserCopy = new ArrayList<Forme>();
+        for(int i=0; i<formesUser.size();i++){
+            formesUserCopy.add(formesUser.get(i));
+        }
+        double scoreTotal = 0;
+        for(Forme fo : formesOriginales){
+            double scoretmp=0;
+            Forme fumax = formesUserCopy.get(0);
+            for(Forme fu : formesUserCopy){
+                double score = fo.score(fu);
+                if(score > scoretmp){
+                    scoretmp = score;
+                    fumax = fu;
+                }
+                
+            }
+            formesUserCopy.remove(fumax);
+            scoreTotal += scoretmp;
+            System.out.println(scoreTotal);
+        }
+        return scoreTotal / formesOriginales.size();
     }
+    
+    // public int evaluate() {
+    //     int scoreTotal = 0;
+    //     int nb = Math.min(formesOriginales.size(), formesUser.size());
+    //     int mb = Math.max(formesOriginales.size(), formesUser.size());
+
+    //     // TODO: faut refaire cette... chose
+    //     for (int i = 0; i < nb; i++) {
+    //         Forme reference = formesOriginales.get(i);
+    //         Forme userForme = formesUser.get(i);
+    //         scoreTotal += evaluateForme(reference, userForme);
+    //     }
+    //     // test égualité ? Vrai : Faux
+    //     return scoreTotal / (mb == 0 ? 1 : mb);
+    // }
 
 
-    private int evaluateForme(Forme ref, Forme user) {
-        int note = 100;
+    // private int evaluateForme(Forme ref, Forme user) {
+    //     int note = 100;
 
-        int dx = ref.getX() - user.getX();
-        int dy = ref.getY() - user.getY();
-        double dist = Math.hypot(dx, dy);
+    //     int dx = ref.getX() - user.getX();
+    //     int dy = ref.getY() - user.getY();
+    //     double dist = Math.hypot(dx, dy);
 
-        if (dist > 100) {
-            note -= 50;
-        }
-        else {
-            note -= dist/2;
-        }
+    //     if (dist > 100) {
+    //         note -= 50;
+    //     }
+    //     else {
+    //         note -= dist/2;
+    //     }
 
-        if (ref instanceof Cercle && user instanceof Cercle) {
-            int dr = Math.abs(((Cercle) ref).getRayon() - ((Cercle) user).getRayon());
-            note -= dr;
-        }
+    //     if (ref instanceof Cercle && user instanceof Cercle) {
+    //         int dr = Math.abs(((Cercle) ref).getRayon() - ((Cercle) user).getRayon());
+    //         note -= dr;
+    //     }
 
-        if (ref instanceof RectangleForme && user instanceof RectangleForme) {
-            int dw = Math.abs(((RectangleForme) ref).getLargeur() - ((RectangleForme) ref).getLargeur());
-            int dh = Math.abs(((RectangleForme) ref).getLongueur() - ((RectangleForme) ref).getLongueur());
-            note -= (dw + dh) / 2;
+    //     if (ref instanceof RectangleForme && user instanceof RectangleForme) {
+    //         int dw = Math.abs(((RectangleForme) ref).getLargeur() - ((RectangleForme) ref).getLargeur());
+    //         int dh = Math.abs(((RectangleForme) ref).getLongueur() - ((RectangleForme) ref).getLongueur());
+    //         note -= (dw + dh) / 2;
 
-        }
+    //     }
 
-        return Math.max(0, note);
+    //     return Math.max(0, note);
         
-    }
+    // }
 
     /**
      * Méthode pour notifier aux autres observer

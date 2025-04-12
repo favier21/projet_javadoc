@@ -97,13 +97,27 @@ public class RectangleForme extends Forme {
             if(other instanceof RectangleForme){
                 RectangleForme c = (RectangleForme) other;
                 double dist = Math.sqrt(Math.pow((c.x-this.x),2)+Math.pow((c.y-this.y),2));
-                double pclong = c.longueur/this.longueur;
-                double pclarge = c.largeur/this.largeur;
+                System.out.println(dist);
+                double pclong = 0;
+                if(c.longueur>this.longueur){
+                    pclong = this.longueur/c.longueur;
+                }
+                else{
+                    pclong = c.longueur/this.longueur;
+                }
+                double pclarge = 0;
+                if(c.largeur>this.largeur){
+                    pclarge = this.largeur/c.largeur;
+                }
+                else{
+                    pclarge=c.largeur/this.largeur;
+                }
+                
                 double pctaille = 50*pclong*pclarge;
                 if (dist<50){
                     return (50-dist)+pctaille;
                 }
-                return pctaille;
+                return 0;
             }
             else{
                 return 0;
