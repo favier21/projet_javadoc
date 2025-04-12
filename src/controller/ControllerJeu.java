@@ -110,7 +110,7 @@ public class ControllerJeu {
         vue.getBoutonFin().addActionListener(e -> {
             double score = modele.evaluate();
             if(score == -1){
-                JOptionPane.showMessageDialog(null, "Impossivle veuiller mettre le même nombre de forme que les formes présentées");
+                JOptionPane.showMessageDialog(null, "Impossible veuiller mettre le même nombre de forme que les formes présentées");
             }
             else{
                 JOptionPane.showMessageDialog(null, "Score de la manche :" + score + "/ 100");

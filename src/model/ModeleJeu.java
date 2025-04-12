@@ -25,8 +25,19 @@ public class ModeleJeu extends ObservableCustom {
      */
     private boolean showFormes = true;
 
+    /**
+     * Liste des double contenant les scores des différent jeu
+     */
     private final List<Double> scores = new ArrayList<>();
+
+    /**
+     * entier représentant le tour courant
+     */
     private int currentTurn = 0;
+    
+    /**
+     * entier représentant le nombre de manche total
+     */
     private int nbManches = 3;
 
     /**
@@ -197,14 +208,27 @@ public class ModeleJeu extends ObservableCustom {
         notifyObservers();
     }
 
+    /**
+     * Getter du tour courant
+     * @return le tour courant
+     */
     public int getCurrentRound() {
         return this.currentTurn;
     }
 
+    /**
+     * Setter du nombre de Rounds
+     * @param n nouveau round
+     */
     public void setNbRounds(int n) {
         this.nbManches = n;
     }
 
+    /**
+     * Méthode qui lance un nouveau round
+     * @param factory Factory qui va fabriquer les Formes
+     * @param nFormes nombre de formes a créer
+     */
     public void newRound(FormeFactory factory, int nFormes) {
         formesOriginales.clear();
         formesUser.clear();
@@ -215,6 +239,10 @@ public class ModeleJeu extends ObservableCustom {
         observerNotifier();
     }
 
+    /**
+     * Méthode qui finit un round
+     * @return le score effectué
+     */
     public double finishRound() {
         double score = evaluate();
         scores.add(score);
@@ -222,6 +250,10 @@ public class ModeleJeu extends ObservableCustom {
         return score;
     }
 
+    /**
+     * Méthode qui fait la moyenne de tout les scores
+     * @return le score moyen
+     */
     public double averageScore() {
         int n = scores.size();
         double total = 0.;
@@ -231,6 +263,10 @@ public class ModeleJeu extends ObservableCustom {
         return total / n;
     }
 
+    /**
+     * Méthode qui vérifie si ce round est le dernier
+     * @return true si on se trouve dans le dernier round et false sinon
+     */
     public boolean isLastRound() {
         return currentTurn >= nbManches;
     }
