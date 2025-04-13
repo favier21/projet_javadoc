@@ -7,6 +7,7 @@
 <property name="docs.home" value="${basedir}/docs"/>
 <property name="src.home" value="${basedir}/src"/>
 <property name="lib.home" value="${basedir}/lib"/>
+<property name="test.home" value="${basedir}/test"/>
 <property name="javac.encoding" value="UTF-8"/>
 <!--
  ==================== Compile options =========================== 
@@ -89,5 +90,11 @@
 -->
 <target name="run" depends="dist">
 <java jar="${dist.home}/${app.fullname}.jar" fork="true"/>
+</target>
+<!--
+ ==================== Test Target ==================================
+-->
+<target name="test" depends="compile">
+<!-- TODO faire ici avec lib junit-->
 </target>
 </project>

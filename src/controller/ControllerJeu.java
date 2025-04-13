@@ -56,7 +56,7 @@ public class ControllerJeu {
         vue.getBoutonFin().addActionListener(e -> {
             double score = modele.evaluate();
             if(score == -1){
-                JOptionPane.showMessageDialog(null, "Impossivle veuiller mettre le même nombre de forme que les formes présentées");
+                JOptionPane.showMessageDialog(null, "Impossible veuiller mettre le même nombre de forme que les formes présentées");
             }
             else{
                 JOptionPane.showMessageDialog(null, "Score de la manche :" + score + "/ 100");
@@ -66,6 +66,7 @@ public class ControllerJeu {
                 JOptionPane.showMessageDialog(null, "Partie terminée. Score moyen : " + average + " / 100");
             }
             else {
+                modele.finishRound();
                 launchRound();
             }
         });
@@ -103,11 +104,12 @@ public class ControllerJeu {
         modele.newRound(factorieAlea, 5);
 
         // TODO: gérer le timer pour éviter que ce soit hard codded, et ajouter un bouton pour le start
-        new javax.swing.Timer(6000, e -> {
+        javax.swing.Timer timer = new javax.swing.Timer(6000, e -> {
             modele.endShow();
             vue.repaint();
-
-        }).start();
+        });
+        timer.setRepeats(false);
+        timer.start();
     }
 
     

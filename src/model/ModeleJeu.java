@@ -32,8 +32,19 @@ public class ModeleJeu extends ObservableCustom {
      */
     private boolean showFormes = true;
 
+    /**
+     * Liste des double contenant les scores des différent jeu
+     */
     private final List<Double> scores = new ArrayList<>();
+
+    /**
+     * entier représentant le tour courant
+     */
     private int currentTurn = 0;
+    
+    /**
+     * entier représentant le nombre de manche total
+     */
     private int nbManches = 3;
 
     private Random random = new Random();
@@ -82,7 +93,7 @@ public class ModeleJeu extends ObservableCustom {
      * @param y ordonnées du point ou il faut supprimer la forme
      */
     public void deleteForme(int x, int y) {
-        System.out.println("on rentre bien dans la fonction supprimer, avec les coords " + x + " et " + y);
+        // System.out.println("on rentre bien dans la fonction supprimer, avec les coords " + x + " et " + y);
         Forme toDeletForme = null;
         for (Forme f : formesUser) {
 
@@ -105,6 +116,7 @@ public class ModeleJeu extends ObservableCustom {
      */
     public void endShow() {
         showFormes = false;
+        formesUser.clear();
         notifyObservers();
     }
 
@@ -175,7 +187,7 @@ public class ModeleJeu extends ObservableCustom {
             }
             formesUserCopy.remove(fumax);
             scoreTotal += scoretmp;
-            System.out.println(scoreTotal);
+            // System.out.println(scoreTotal);
         }
         return scoreTotal / formesOriginales.size();
     }
@@ -233,10 +245,27 @@ public class ModeleJeu extends ObservableCustom {
         notifyObservers();
     }
 
+    /**
+     * Getter du tour courant
+     * @return le tour courant
+     */
+    public int getCurrentRound() {
+        return this.currentTurn;
+    }
+
+    /**
+     * Setter du nombre de Rounds
+     * @param n nouveau round
+     */
     public void setNbRounds(int n) {
         this.nbManches = n;
     }
 
+    /**
+     * Méthode qui lance un nouveau round
+     * @param factory Factory qui va fabriquer les Formes
+     * @param nFormes nombre de formes a créer
+     */
     public void newRound(FormeFactory factory, int nFormes) {
         formesOriginales.clear();
         formesUser.clear();
@@ -247,6 +276,10 @@ public class ModeleJeu extends ObservableCustom {
         observerNotifier();
     }
 
+    /**
+     * Méthode qui finit un round
+     * @return le score effectué
+     */
     public double finishRound() {
         double score = evaluate();
         scores.add(score);
@@ -254,6 +287,10 @@ public class ModeleJeu extends ObservableCustom {
         return score;
     }
 
+    /**
+     * Méthode qui fait la moyenne de tout les scores
+     * @return le score moyen
+     */
     public double averageScore() {
         int n = scores.size();
         double total = 0.;
@@ -263,6 +300,10 @@ public class ModeleJeu extends ObservableCustom {
         return total / n;
     }
 
+    /**
+     * Méthode qui vérifie si ce round est le dernier
+     * @return true si on se trouve dans le dernier round et false sinon
+     */
     public boolean isLastRound() {
         return currentTurn >= nbManches;
     }
