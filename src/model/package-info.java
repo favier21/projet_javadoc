@@ -6,9 +6,9 @@
  * <u1>
  *  <li>{@link model.ModeleJeu} - Représente le modèle </li>
  *  <li>{@link model.Forme} - Représente la classe <b>abstraite</b> des différentes formes</li>
- *  <li>{@link model.FormeFactory} - Représente l'interface pour les différentes Factory</li>
- *  <li>{@link model.Cercle} - Représente un Cercle</li>
- *  <li>{@link model.RectangleForme} - Représente un Rectangle</li>
+ *  <li>{@link model.forme.FormeFactory} - Représente l'interface pour les différentes Factory</li>
+ *  <li>{@link model.forme.Cercle} - Représente un Cercle</li>
+ *  <li>{@link model.forme.RectangleForme} - Représente un Rectangle</li>
  * </u1>
  */
 

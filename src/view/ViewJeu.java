@@ -6,6 +6,8 @@ import util.Observer;
 import java.awt.*;
 import javax.swing.*;
 
+import controller.ColorPicker;
+
 /**
  * Classe représentant la vue du pattern MVC
  * @author Nicolas Galot
@@ -20,12 +22,15 @@ public class ViewJeu extends JPanel implements Observer {
     /**
      * Selector pour choisir la forme a dessiner
      */
-    private final JComboBox<String> selector;
+    private final Selector selector;
+
 
     /**
      * Bouton pour afficher le score
      */
     private final JButton boutonFin;
+
+    private final JButton boutonCouleur;
 
     /**
      * Constructeur de la classe
@@ -34,19 +39,24 @@ public class ViewJeu extends JPanel implements Observer {
     public ViewJeu(ModeleJeu modele) {
         this.modele = modele;
         modele.addObserver(this);
-
-        setPreferredSize(new Dimension(800, 600));
+        setPreferredSize(this.modele.getCadre());
         setLayout(null);
 
-        selector = new JComboBox<>(new String[]{"Cercle", "Rectangle"});
+        selector = new Selector();
         selector.setBounds(10, 10, 100, 25);
         add(selector);
+
+
 
         boutonFin = new JButton("Terminer le tour");
         // positionné juste en dessous du JCombo
         // suffit de changer les coordonnées, ou même l'implémenter dans un Toolbox
         boutonFin.setBounds(10, 50, 100, 25);
         add(boutonFin);
+
+        boutonCouleur = new JButton("Couleur");
+        boutonCouleur.setBounds(10, 90, 100, 25);
+        add(boutonCouleur);
 
     }
 
@@ -74,7 +84,7 @@ public class ViewJeu extends JPanel implements Observer {
      * Getter du selector
      * @return le selecteur pour le choix de la forme a dessiner
      */
-    public JComboBox<String> getSelector() {
+    public Selector getSelector() {
         return this.selector;
     }
 
@@ -84,5 +94,12 @@ public class ViewJeu extends JPanel implements Observer {
      */
     public JButton getBoutonFin() {
         return boutonFin;
+    }
+        /**
+     * Getter du bouton Fin
+     * @return le bouton fin
+     */
+    public JButton getBoutonCouleur() {
+        return boutonCouleur;
     }
 }

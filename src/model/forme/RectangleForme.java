@@ -1,7 +1,10 @@
-package model;
+package model.forme;
 
 import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.Rectangle;
+
+import model.Forme;
 
 /**
  * Classe des formes Rectangulaire
@@ -55,7 +58,23 @@ public class RectangleForme extends Forme {
     @Override
     public void draw(Graphics g) {
         g.setColor(couleur);
-        g.fillRect(x, y, longueur, largeur);
+        int _x, _y, _longueur, _largeur;
+
+        _x = x;
+        _y = y;
+        _longueur = longueur;
+        _largeur = largeur;
+
+        if(longueur < 0){
+            _x = x +longueur;
+            _longueur = -longueur;
+        }
+        if(largeur < 0){
+            _y = y +largeur;
+            _largeur = -largeur;
+        }
+
+        g.fillRect(_x, _y, _longueur, _largeur);
     }
 
     /**
@@ -80,7 +99,22 @@ public class RectangleForme extends Forme {
      */
     @Override
     public boolean contient(int px, int py) {
-        return (px >= x && py >= y && px <= x + largeur && py <= y + longueur);
+        int _x, _y, _longueur, _largeur;
+
+        _x = x;
+        _y = y;
+        _longueur = longueur;
+        _largeur = largeur;
+
+        if(longueur < 0){
+            _x = x +longueur;
+            _longueur = -longueur;
+        }
+        if(largeur < 0){
+            _y = y +largeur;
+            _largeur = -largeur;
+        }
+        return (px >= _x && py >= _y && px <= _x + _longueur && py <= _y + _largeur);
     }
 
     /**
@@ -124,5 +158,12 @@ public class RectangleForme extends Forme {
             }
         }
     }
-    
+    public void setOffset(int offx, int offy){
+        longueur = offx - x;
+        largeur = offy - y;
+    }
+
+    public int[] getCenter() {
+        return new int[]{(longueur / 2), (largeur / 2)};
+    }
 }

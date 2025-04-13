@@ -1,6 +1,8 @@
-package model;
+package model.forme;
 
 import java.awt.*;
+
+import model.Forme;
 
 /**
  * Classe Cercle pour la forme cercle
@@ -103,5 +105,11 @@ public class Cercle extends Forme {
         }
     }
     
-    
+    public void setOffset(int offx, int offy){
+        this.rayon = (int) Math.sqrt(Math.pow(offx - x, 2) + Math.pow(offy - y, 2));
+    }
+
+    public int[] getCenter(){
+        return new int[]{0,0};
+    }
 }

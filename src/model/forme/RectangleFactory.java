@@ -1,7 +1,9 @@
-package model;
+package model.forme;
 
 import java.awt.*;
 import java.util.*;
+
+import model.Forme;
 
 /**
  * Factory construisant des Rectangles de taille aléatoire
@@ -21,14 +23,25 @@ public class RectangleFactory implements FormeFactory {
      * @return Un rectangle de taille aléatoire
      */
     @Override
-    public Forme createForme() {
-        int x = random.nextInt(700) + 50;
-        int y = random.nextInt(500) + 50;
-        int longueur = random.nextInt(30) + 10;
-        int largeur = random.nextInt(30) + 10;
-
-        Color couleur = Color.RED;
+    public Forme createForme(int x, int y, Color couleur, int xtaille, int ytaille) {
+        int longueur = 0;
+        int largeur = 0;
         
+        if (x > xtaille) {
+            longueur =  x - xtaille;
+            x = xtaille;
+        }
+        else{
+            longueur =  xtaille - x;
+        }
+        if (y > ytaille) {
+            longueur =  y - ytaille;
+            y = ytaille;
+        }
+        else{
+            largeur =  ytaille - y;
+        }
+
         /*
          * si on veut ajouter aussi le délire de la couleur, c'est aussi simple que ça
          * sinon on peut aussi juste faire une liste de couleur possible, et faire en sorte que avec une selection de forme on puisse faire une rotation

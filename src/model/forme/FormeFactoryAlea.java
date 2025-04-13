@@ -1,6 +1,9 @@
-package model;
+package model.forme;
 
+import java.awt.Color;
 import java.util.*;
+
+import model.Forme;
 
 /**
  * Classe permettant de tirer aléatoirement une Factory
@@ -32,9 +35,9 @@ public class FormeFactoryAlea implements FormeFactory {
      * @return une forme aléatoire créer par les factory implémenter
      */
     @Override
-    public Forme createForme() {
+    public Forme createForme(int x, int y, Color couleur, int xtaille, int ytaille) {
         int index = random.nextInt(factories.size());
-        return factories.get(index).createForme();
+        return factories.get(index).createForme(x, y, couleur, xtaille, ytaille);
     }
     
 }

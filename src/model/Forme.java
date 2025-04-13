@@ -96,5 +96,7 @@ public abstract class Forme {
         this.y = y;
     }
 
-    
+    public abstract void setOffset(int x, int y);
+
+    public abstract int[] getCenter();
 }

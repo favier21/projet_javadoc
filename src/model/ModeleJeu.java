@@ -2,7 +2,14 @@ package model;
 
 import util.*;
 
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Rectangle;
 import java.util.*;
+
+import model.forme.FormeFactory;
+import model.forme.FormeFactoryAlea;
+import model.forme.FormeType;
 
 /**
  * Classe Modèle pour utilisé le pattern MVC
@@ -29,6 +36,14 @@ public class ModeleJeu extends ObservableCustom {
     private int currentTurn = 0;
     private int nbManches = 3;
 
+    private Random random = new Random();
+
+    private Dimension cadre;
+
+    public ModeleJeu(int longueur, int largeur) {
+        this.cadre = new Dimension(longueur, largeur);
+    }
+
     /**
      * Méthode qui génère les Formes Originales du tour
      * @param factory Factory utilisé pour créer les formes
@@ -37,10 +52,28 @@ public class ModeleJeu extends ObservableCustom {
     public void generateFormes(FormeFactory factory, int n) {
         formesOriginales.clear();
         for (int i = 0; i < n; i++) {
-            formesOriginales.add(factory.createForme());
+            formesOriginales.add(makeRandomForme(factory));
         }
         showFormes = true;
         notifyObservers();
+    }
+
+    public Forme makeRandomForme(FormeFactory factory) {
+        // TODO : pouvoir definir la taille de la forme en paramètre
+        int maxSize = 200;
+        int minSize = 10;
+
+        int x = maxSize + random.nextInt((int) this.cadre.getWidth() - 2*maxSize);
+        int y = maxSize + random.nextInt((int) this.cadre.getHeight() - 2*maxSize);
+
+        
+
+        Color couleur = new Color(random.nextInt(256), random.nextInt(256), random.nextInt(256));
+        int x2 = x + minSize + random.nextInt(maxSize - minSize);
+        int y2 = y + minSize + random.nextInt(maxSize - minSize);
+
+        
+        return factory.createForme(x, y, couleur, x2, y2);
     }
 
     /**
@@ -81,6 +114,10 @@ public class ModeleJeu extends ObservableCustom {
      */
     public void addFormesUser(Forme f) {
         formesUser.add(f);
+        notifyObservers();
+    }
+    public void removeFormesUser(Forme f) {
+        formesUser.remove(f);
         notifyObservers();
     }
 
@@ -204,7 +241,7 @@ public class ModeleJeu extends ObservableCustom {
         formesOriginales.clear();
         formesUser.clear();
         for (int i = 0; i < nFormes; i++) {
-            formesOriginales.add(factory.createForme());
+            formesOriginales.add(makeRandomForme(factory));
         }
         showFormes = true;
         observerNotifier();
@@ -230,6 +267,8 @@ public class ModeleJeu extends ObservableCustom {
         return currentTurn >= nbManches;
     }
 
-
+    public Dimension getCadre() {
+        return cadre;
+    }
 
 }
