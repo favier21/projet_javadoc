@@ -1,12 +1,11 @@
 package view;
 
 import model.*;
+import model.forme.Forme;
 import util.Observer;
 
 import java.awt.*;
 import javax.swing.*;
-
-import controller.ColorPicker;
 
 /**
  * Classe représentant la vue du pattern MVC

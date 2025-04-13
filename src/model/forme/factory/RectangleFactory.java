@@ -1,9 +1,9 @@
-package model.forme;
+package model.forme.factory;
 
 import java.awt.*;
-import java.util.*;
 
-import model.Forme;
+import model.forme.Forme;
+import model.forme.RectangleForme;
 
 /**
  * Factory construisant des Rectangles de taille aléatoire
@@ -11,17 +11,7 @@ import model.Forme;
  */
 public class RectangleFactory implements FormeFactory {
 
-    /**
-     * Object Random pour utilisé l'aléatoire
-     */
-    private final Random random = new Random();
 
-    // TODO: hard codé par souscis de testing, mais faudra prendre les valeurs de la fenêtre ou faire en sorte qu'on le positionne où on veut
-    
-    /**
-     * Méthode pour créer des Rectangles de taille aléatoire de taille minimum 10*10
-     * @return Un rectangle de taille aléatoire
-     */
     @Override
     public Forme createForme(int x, int y, Color couleur, int xtaille, int ytaille) {
         int longueur = 0;

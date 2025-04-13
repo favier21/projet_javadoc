@@ -9,7 +9,7 @@ import view.*;
 
 public class Play{
     public static void main(String[] args) {
-        ModeleJeu modele = new ModeleJeu(800, 600);
+        ModeleJeu modele = new JeuAleatoire(800, 600);
         ViewJeu vue = new ViewJeu(modele);
         ControllerJeu controleur = new ControllerJeu(modele, vue);
 

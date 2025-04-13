@@ -1,15 +1,15 @@
 package model.forme;
 
 import java.awt.*;
-
-import model.Forme;
+import java.awt.geom.Area;
+import java.awt.geom.Ellipse2D;
 
 /**
  * Classe Cercle pour la forme cercle
  * @author Nicolas Galot
  */
 
-public class Cercle extends Forme {
+public class Cercle extends AbstractForme {
     
     /**
      * entier représentant le rayon du cercle
@@ -71,38 +71,7 @@ public class Cercle extends Forme {
         return dist <= rayon;
     }
 
-    /**
-     * Méthode qui évalue la similarité et qui le renvoie en pourcentage
-     * @param other Forme a évalué la similarité
-     * @return le taux de similarité des deux pieces
-     */
-    @Override
-    public double score(Forme other){
-        if(this.isEqual(other)){
-            return (double) 100;
-        }
-        else{
-            if(other instanceof Cercle){
-                Cercle c = (Cercle) other;
-                double dist = Math.sqrt(Math.pow((c.x-this.x),2)+Math.pow((c.y-this.y),2));
-                double taille = 0;
-                if(c.rayon>this.rayon){
-                    taille = this.rayon/c.rayon;
-                }
-                else{
-                    taille = c.rayon/this.rayon;
-                }
-                double midscore = 50*taille;
-                if (dist<50){
-                    return (50-dist)+midscore;
-                }
-                return 0;
-            }
-            else{
-                return (double) 0;
-            }
-        }
-    }
+
     
     public void setOffset(int offx, int offy){
         this.rayon = (int) Math.sqrt(Math.pow(offx - x, 2) + Math.pow(offy - y, 2));
@@ -110,5 +79,9 @@ public class Cercle extends Forme {
 
     public int[] getCenter(){
         return new int[]{0,0};
+    }
+    public Area getArea(){
+        //On crée un cercle dont ont peut recuperer l'aire
+        return new Area(new Ellipse2D.Double(x - rayon, y - rayon, rayon*2, rayon*2));
     }
 }

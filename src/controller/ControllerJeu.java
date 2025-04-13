@@ -1,9 +1,9 @@
 package controller;
 
 import model.*;
-import model.forme.FormeFactory;
-import model.forme.FormeFactoryAlea;
 import model.forme.FormeType;
+import model.forme.factory.FormeFactory;
+import model.forme.factory.FormeFactoryAlea;
 import view.*;
 import java.awt.*;
 import java.util.*;

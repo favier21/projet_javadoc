@@ -3,14 +3,13 @@ package model.forme;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Rectangle;
-
-import model.Forme;
+import java.awt.geom.Area;
 
 /**
  * Classe des formes Rectangulaire
  * @author Nicolas Galot
  */
-public class RectangleForme extends Forme {
+public class RectangleForme extends AbstractForme {
 
     /**
      * longueur longueur du rectangle
@@ -117,46 +116,7 @@ public class RectangleForme extends Forme {
         return (px >= _x && py >= _y && px <= _x + _longueur && py <= _y + _largeur);
     }
 
-    /**
-     * Méthode qui évalue la similarité et qui le renvoie en pourcentage
-     * @param other Forme a évalué la similarité
-     * @return le taux de similarité des deux pieces
-     */
-    @Override
-    public double score(Forme other){
-        if(this.isEqual(other)){
-            return (double) 100;
-        }
-        else{
-            if(other instanceof RectangleForme){
-                RectangleForme c = (RectangleForme) other;
-                double dist = Math.sqrt(Math.pow((c.x-this.x),2)+Math.pow((c.y-this.y),2));
-                double pclong = 0;
-                if(c.longueur>this.longueur){
-                    pclong = this.longueur/c.longueur;
-                }
-                else{
-                    pclong = c.longueur/this.longueur;
-                }
-                double pclarge = 0;
-                if(c.largeur>this.largeur){
-                    pclarge = this.largeur/c.largeur;
-                }
-                else{
-                    pclarge=c.largeur/this.largeur;
-                }
-                
-                double pctaille = 50*pclong*pclarge;
-                if (dist<50){
-                    return (50-dist)+pctaille;
-                }
-                return 0;
-            }
-            else{
-                return 0;
-            }
-        }
-    }
+
     public void setOffset(int offx, int offy){
         longueur = offx - x;
         largeur = offy - y;
@@ -164,5 +124,10 @@ public class RectangleForme extends Forme {
 
     public int[] getCenter() {
         return new int[]{(longueur / 2), (largeur / 2)};
+    }
+
+    public Area getArea(){
+        //On crée un rectangle dont ont peut recuperer l'aire
+        return new Area(new Rectangle(x,y,longueur,largeur));
     }
 }

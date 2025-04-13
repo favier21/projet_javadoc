@@ -1,9 +1,10 @@
-package model.forme;
+package model.forme.factory;
 
 import java.awt.*;
 import java.util.*;
 
-import model.Forme;
+import model.forme.Cercle;
+import model.forme.Forme;
 
 /**
  * Factory pour créer des cercle de taille aléatoire

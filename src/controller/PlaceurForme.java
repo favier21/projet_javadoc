@@ -1,7 +1,7 @@
 package controller;
 
-import model.Forme;
 import model.ModeleJeu;
+import model.forme.Forme;
 import model.forme.FormeType;
 
 import java.awt.Color;

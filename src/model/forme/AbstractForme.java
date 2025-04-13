@@ -1,12 +1,13 @@
-package model;
+package model.forme;
 
 import java.awt.*;
+import java.awt.geom.Area;
 
 /**
  * Classe <b> abstraite </b> des formes
  * @author Nicolas Galot
  */
-public abstract class Forme {
+public abstract class AbstractForme implements Forme {
     
     /**
      * x = abscisse du point de référence de la forme 
@@ -30,7 +31,7 @@ public abstract class Forme {
      * @param y ordonnée du point de référence de la forme
      * @param couleur Couleur de la forme
      */
-    public Forme(int x, int y, Color couleur) {
+    public AbstractForme(int x, int y, Color couleur) {
         this.x = x;
         this.y = y;
         this.couleur = couleur;
@@ -56,14 +57,6 @@ public abstract class Forme {
      */
     public abstract boolean contient(int px, int py);
     
-    /**
-     * Méthode qui évalue la similarité et qui le renvoie en pourcentage
-     * @param other Forme a évalué la similarité
-     * @return le taux de similarité des deux pieces
-     */
-    public abstract double score(Forme other);
-    
-
     /**
      * Getter de l'abscisse du point de référence
      * @return abscisse du point de référence
@@ -99,4 +92,10 @@ public abstract class Forme {
     public abstract void setOffset(int x, int y);
 
     public abstract int[] getCenter();
+
+    public abstract Area getArea();
+
+    public Color getCouleur() {
+        return this.couleur;
+    }
 }

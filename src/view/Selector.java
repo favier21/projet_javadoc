@@ -2,7 +2,6 @@ package view;
 
 import javax.swing.JComboBox;
 
-import model.Forme;
 import model.forme.FormeType;
 
 public class Selector extends JComboBox<FormeType> {

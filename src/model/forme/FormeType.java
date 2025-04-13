@@ -1,7 +1,9 @@
 package model.forme;
 
 
-import model.Forme;
+import model.forme.factory.CercleFactory;
+import model.forme.factory.FormeFactory;
+import model.forme.factory.RectangleFactory;
 
 public enum FormeType {
 

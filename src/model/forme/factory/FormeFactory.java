@@ -1,8 +1,8 @@
-package model.forme;
+package model.forme.factory;
 
 import java.awt.Color;
 
-import model.Forme;
+import model.forme.Forme;
 
 /**
  * Interface pour les différentes Factory

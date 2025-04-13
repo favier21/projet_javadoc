@@ -1,9 +1,9 @@
-package model.forme;
+package model.forme.factory;
 
 import java.awt.Color;
 import java.util.*;
 
-import model.Forme;
+import model.forme.Forme;
 
 /**
  * Classe permettant de tirer aléatoirement une Factory

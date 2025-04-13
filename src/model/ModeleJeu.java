@@ -2,20 +2,20 @@ package model;
 
 import util.*;
 
-import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.Rectangle;
 import java.util.*;
 
-import model.forme.FormeFactory;
-import model.forme.FormeFactoryAlea;
-import model.forme.FormeType;
+import model.forme.Forme;
+import model.forme.factory.FormeFactory;
 
+import model.scoring.ScoringStrategy;
 /**
  * Classe Modèle pour utilisé le pattern MVC
  * @author Nicolas Galot
  */
-public class ModeleJeu extends ObservableCustom {
+public abstract class ModeleJeu extends ObservableCustom {
+
+    private ScoringStrategy scoringStrategy;
 
     /**
      * Liste des formes montrées au Joueur pour être mémorisée et les replacé
@@ -47,12 +47,11 @@ public class ModeleJeu extends ObservableCustom {
      */
     private int nbManches = 3;
 
-    private Random random = new Random();
-
     private Dimension cadre;
 
     public ModeleJeu(int longueur, int largeur) {
         this.cadre = new Dimension(longueur, largeur);
+        this.scoringStrategy = ScoringStrategy.AREA_SCORING;
     }
 
     /**
@@ -63,30 +62,13 @@ public class ModeleJeu extends ObservableCustom {
     public void generateFormes(FormeFactory factory, int n) {
         formesOriginales.clear();
         for (int i = 0; i < n; i++) {
-            formesOriginales.add(makeRandomForme(factory));
+            formesOriginales.add(makeForme(factory));
         }
         showFormes = true;
         notifyObservers();
     }
 
-    public Forme makeRandomForme(FormeFactory factory) {
-        // TODO : pouvoir definir la taille de la forme en paramètre
-        int maxSize = 200;
-        int minSize = 10;
-
-        int x = maxSize + random.nextInt((int) this.cadre.getWidth() - 2*maxSize);
-        int y = maxSize + random.nextInt((int) this.cadre.getHeight() - 2*maxSize);
-
-        
-
-        Color couleur = new Color(random.nextInt(256), random.nextInt(256), random.nextInt(256));
-        int x2 = x + minSize + random.nextInt(maxSize - minSize);
-        int y2 = y + minSize + random.nextInt(maxSize - minSize);
-
-        
-        return factory.createForme(x, y, couleur, x2, y2);
-    }
-
+    public abstract Forme makeForme(FormeFactory factory);
     /**
      * Méthode pour supprimer la forme qui se trouve aux coordonnéens donnée en argument
      * @param x abscisse du point ou il faut supprimer la forme
@@ -98,7 +80,7 @@ public class ModeleJeu extends ObservableCustom {
         for (Forme f : formesUser) {
 
             // TODO: ajouter le moyen de ne supprimer que la forme sélectionné sinon on laisse pour la figure la pros proche la plus récente
-            double dist = Math.hypot(x - f.x, y - f.y);
+            double dist = Math.hypot(x - f.getX(), y - f.getY());
             if (dist <= 50) {
                 toDeletForme = f;
                 break;
@@ -165,31 +147,17 @@ public class ModeleJeu extends ObservableCustom {
         if(formesUser.size()==0){
             return 0;
         }
-        // TODO : revoir pansement > bandage (hard codded nb forme)
-        if(formesUser.size()!=formesOriginales.size()){
-            return -1;
-        }
-        ArrayList<Forme> formesUserCopy = new ArrayList<Forme>();
-        for(int i=0; i<formesUser.size();i++){
-            formesUserCopy.add(formesUser.get(i));
-        }
-        double scoreTotal = 0;
+        double score = 0;
+        int i = 0;
         for(Forme fo : formesOriginales){
             double scoretmp=0;
-            Forme fumax = formesUserCopy.get(0);
-            for(Forme fu : formesUserCopy){
-                double score = fo.score(fu);
-                if(score > scoretmp){
-                    scoretmp = score;
-                    fumax = fu;
-                }
-                
+            for(Forme fu : formesUser){
+                scoretmp=Math.max(scoretmp, this.scoringStrategy.evaluate(fo, fu));
             }
-            formesUserCopy.remove(fumax);
-            scoreTotal += scoretmp;
-            // System.out.println(scoreTotal);
+            score += scoretmp;
         }
-        return scoreTotal / formesOriginales.size();
+        return score / formesOriginales.size();
+
     }
     
     // public int evaluate() {
@@ -270,7 +238,7 @@ public class ModeleJeu extends ObservableCustom {
         formesOriginales.clear();
         formesUser.clear();
         for (int i = 0; i < nFormes; i++) {
-            formesOriginales.add(makeRandomForme(factory));
+            formesOriginales.add(makeForme(factory));
         }
         showFormes = true;
         observerNotifier();
@@ -312,4 +280,7 @@ public class ModeleJeu extends ObservableCustom {
         return cadre;
     }
 
+    public void setScoringStrategy(ScoringStrategy scoringStrategy) {
+        this.scoringStrategy = scoringStrategy;
+    }
 }
