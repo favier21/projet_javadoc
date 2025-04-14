@@ -25,7 +25,7 @@ public class RectangleFactory implements FormeFactory {
             longueur =  xtaille - x;
         }
         if (y > ytaille) {
-            longueur =  y - ytaille;
+            largeur =  y - ytaille;
             y = ytaille;
         }
         else{

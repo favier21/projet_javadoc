@@ -135,4 +135,28 @@ public class CercleTest {
     }
 
 
+    /**
+     * Méthode qui détermine si une autre forme est égale à cette forme
+     */
+    @Test
+    public void testIsEqual(){
+        Cercle cercle1 = new Cercle(0, 0, 10,Color.BLACK );
+        Cercle cercle2 = new Cercle(100, 100, 1000,Color.WHITE );
+        Cercle cercle3 = new Cercle(50, 100, 500,Color.WHITE );
+
+        assertTrue(cercle1.isEqual(cercle1));
+        assertTrue(cercle2.isEqual(cercle2));
+        assertTrue(cercle3.isEqual(cercle3));
+
+        assertFalse(cercle1.isEqual(cercle3));
+        assertFalse(cercle1.isEqual(cercle2));
+
+        assertFalse(cercle2.isEqual(cercle3));
+        assertFalse(cercle2.isEqual(cercle1));
+
+        assertFalse(cercle3.isEqual(cercle1));
+        assertFalse(cercle3.isEqual(cercle2));
+
+    }
+
 }

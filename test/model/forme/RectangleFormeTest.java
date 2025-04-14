@@ -103,4 +103,63 @@ public class RectangleFormeTest {
 
 
     }
+
+    /**
+     * Méthode qui vérifie la méthode contient
+     */
+    @Test
+    public void testContient(){
+        RectangleForme rect1 = new RectangleForme(0, 0, 10,10,Color.BLACK );
+        RectangleForme rect2 = new RectangleForme(100, 100, 1000,1000,Color.WHITE );
+        RectangleForme rect3 = new RectangleForme(50, 100, 500,1000,Color.WHITE );
+
+        assertTrue(rect1.contient(0, 0));
+        assertTrue(rect2.contient(100, 100));
+        assertTrue(rect3.contient(50,100));
+
+        
+        for(int i=0;i<10;i++){
+            for(int j=0;j<10;j++){
+                assertTrue(rect1.contient(i, j));
+            }
+        }
+
+        for(int i=100;i<1100;i++){
+            for(int j=100;j<1100;j++){
+                assertTrue(rect2.contient(i, j));
+            }
+        }
+
+        for(int i=500;i<550;i++){
+            for(int j=100;j<1100;j++){
+                assertTrue(rect3.contient(i, j));
+            }
+        }
+
+
+    }
+
+        /**
+     * Méthode qui détermine si une autre forme est égale à cette forme
+     */
+    @Test
+    public void testIsEqual(){
+        RectangleForme rect1 = new RectangleForme(0, 0, 10,10,Color.BLACK );
+        RectangleForme rect2 = new RectangleForme(100, 100, 1000,1000,Color.WHITE );
+        RectangleForme rect3 = new RectangleForme(50, 100, 500,1000,Color.WHITE );
+
+        assertTrue(rect1.isEqual(rect1));
+        assertTrue(rect2.isEqual(rect2));
+        assertTrue(rect3.isEqual(rect3));
+
+        assertFalse(rect1.isEqual(rect3));
+        assertFalse(rect1.isEqual(rect2));
+
+        assertFalse(rect2.isEqual(rect3));
+        assertFalse(rect2.isEqual(rect1));
+
+        assertFalse(rect3.isEqual(rect1));
+        assertFalse(rect3.isEqual(rect2));
+
+    }
 }
