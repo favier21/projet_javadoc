@@ -6,7 +6,6 @@ import java.awt.geom.Ellipse2D;
 
 /**
  * Classe Cercle pour la forme cercle
- * @author Nicolas Galot
  */
 
 public class Cercle extends AbstractForme {
@@ -72,14 +71,28 @@ public class Cercle extends AbstractForme {
     }
 
 
-    
+    /**
+     * Méthode qui change les différentes variables typique des formes
+     * @param x abscisse du point de déformation
+     * @param y ordonnée du point de déformation
+     */
     public void setOffset(int offx, int offy){
         this.rayon = (int) Math.sqrt(Math.pow(offx - x, 2) + Math.pow(offy - y, 2));
     }
 
+    /**
+     * Méthode qui donne le décalage entre les coordonnées et le centre de la forme
+     * @return tableau d'entier donnant le décalage pour les coordonnées
+     */
     public int[] getCenter(){
         return new int[]{0,0};
     }
+
+    /**
+     * Méthode qui calcul l'aire de la forme
+     * @return Une Aire
+     * @see java.awt.geom.Area
+     */
     public Area getArea(){
         //On crée un cercle dont ont peut recuperer l'aire
         return new Area(new Ellipse2D.Double(x - rayon, y - rayon, rayon*2, rayon*2));

@@ -2,10 +2,20 @@ package model.scoring;
 
 import java.awt.geom.Area;
 
-import model.forme.Forme;
+import model.forme.*;
 
+/**
+ * Classe représentant le score vérifiant pixel par pixel
+ */
 public class PixelScoring implements ScoringStrategy {
 
+
+    /**
+     * Méthode qui donne un score en comparant deux formes pixel par pixel
+     * @param forme1 Première Forme a comparer
+     * @param forme2 Deuxième Forme a comparer
+     * @return un pourcentage de similarité
+     */
     @Override
     public double evaluate(Forme forme1, Forme forme2) {
         Area area1 = forme1.getArea();

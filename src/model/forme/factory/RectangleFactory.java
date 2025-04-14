@@ -6,12 +6,20 @@ import model.forme.Forme;
 import model.forme.RectangleForme;
 
 /**
- * Factory construisant des Rectangles de taille aléatoire
- * @author Nicolas Galot
+ * Factory construisant des Rectangles
  */
 public class RectangleFactory implements FormeFactory {
 
 
+    /**
+     * Méthode pour créer la forme
+     * @param x abscisse du point en haut a gauche
+     * @param y ordonnée du point en haut a gauche
+     * @param couleur Couleur de la figure
+     * @param xtaille abscisse utilisée pour calculée la taille de la forme
+     * @param ytaille ordonnée utilisée pour calculée la taille de la forme
+     * @return une forme créé
+     */
     @Override
     public Forme createForme(int x, int y, Color couleur, int xtaille, int ytaille) {
         int longueur = 0;

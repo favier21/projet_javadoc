@@ -7,7 +7,6 @@ import model.forme.Forme;
 
 /**
  * Classe permettant de tirer aléatoirement une Factory
- * @author Nicolas Galot
  */
 public class FormeFactoryAlea implements FormeFactory {
 
@@ -31,8 +30,13 @@ public class FormeFactoryAlea implements FormeFactory {
 
 
     /**
-     * Méthode qui permet de Créer une forme aléatoire parmi les formes fabriqué par les différentes factory
-     * @return une forme aléatoire créer par les factory implémenter
+     * Méthode pour créer la forme
+     * @param x abscisse du point en haut a gauche
+     * @param y ordonnée du point en haut a gauche
+     * @param couleur Couleur de la figure
+     * @param xtaille abscisse utilisée pour calculée la taille de la forme
+     * @param ytaille ordonnée utilisée pour calculée la taille de la forme
+     * @return une forme créé
      */
     @Override
     public Forme createForme(int x, int y, Color couleur, int xtaille, int ytaille) {

@@ -4,8 +4,7 @@ import java.awt.*;
 import java.awt.geom.Area;
 
 /**
- * Classe <b> abstraite </b> des formes
- * @author Nicolas Galot
+ * Interface des formes
  */
 public interface Forme {
     
@@ -55,12 +54,30 @@ public interface Forme {
      */
     public void setY(int y) ;
 
+    
+    /**
+     * Méthode qui change les différentes variables typique des formes
+     * @param x abscisse du point de déformation
+     * @param y ordonnée du point de déformation
+     */
     public void setOffset(int x, int y);
 
+    /**
+     * Méthode qui donne le décalage entre les coordonnées et le centre de la forme
+     * @return tableau d'entier donnant le décalage pour les coordonnées
+     */
     public int[] getCenter();
 
+     /**
+     * Méthode qui calcul l'aire de la forme
+     * @return Une Aire
+     * @see java.awt.geom.Area
+     */
     public Area getArea();
 
+    /**
+     * Méthode qui renvoie la couleur de la forme
+     */
     public Color getCouleur();
 
 }

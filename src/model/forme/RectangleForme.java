@@ -7,7 +7,6 @@ import java.awt.geom.Area;
 
 /**
  * Classe des formes Rectangulaire
- * @author Nicolas Galot
  */
 public class RectangleForme extends AbstractForme {
 
@@ -117,15 +116,29 @@ public class RectangleForme extends AbstractForme {
     }
 
 
+    /**
+     * Méthode qui change les différentes variables typique des formes
+     * @param x abscisse du point de déformation
+     * @param y ordonnée du point de déformation
+     */
     public void setOffset(int offx, int offy){
         longueur = offx - x;
         largeur = offy - y;
     }
 
+    /**
+     * Méthode qui donne le décalage entre les coordonnées et le centre de la forme
+     * @return tableau d'entier donnant le décalage pour les coordonnées
+     */
     public int[] getCenter() {
         return new int[]{(longueur / 2), (largeur / 2)};
     }
 
+    /**
+     * Méthode qui calcul l'aire de la forme
+     * @return Une Aire
+     * @see java.awt.geom.Area
+     */
     public Area getArea(){
         //On crée un rectangle dont ont peut recuperer l'aire
         return new Area(new Rectangle(x,y,longueur,largeur));
