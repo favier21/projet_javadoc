@@ -73,8 +73,8 @@ public class Cercle extends AbstractForme {
 
     /**
      * Méthode qui change les différentes variables typique des formes
-     * @param x abscisse du point de déformation
-     * @param y ordonnée du point de déformation
+     * @param offx abscisse du point de déformation
+     * @param offy ordonnée du point de déformation
      */
     public void setOffset(int offx, int offy){
         this.rayon = (int) Math.sqrt(Math.pow(offx - x, 2) + Math.pow(offy - y, 2));
