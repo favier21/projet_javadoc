@@ -8,6 +8,9 @@
 <property name="src.home" value="${basedir}/src"/>
 <property name="lib.home" value="${basedir}/lib"/>
 <property name="test.home" value="${basedir}/test"/>
+<property name="build.classe.home" value="${build.home}/classe"/>
+<property name="build.test.home" value="${build.home}/test"/>
+<property name="build.report.home" value="${build.home}/report"/>
 <property name="javac.encoding" value="UTF-8"/>
 <!--
  ==================== Compile options =========================== 
@@ -31,8 +34,10 @@
  ==================== Clean Target ==================================== 
 -->
 <target name="clean" description="Delete old build and dist directories">
-<delete dir="${build.home}"/>
+<delete dir="${build.classe.home}"/>
 <delete dir="${build.test.home}"/>
+<delete dir="${build.report.home}"/>
+<delete dir="${build.home}"/>
 <delete dir="${dist.home}"/>
 </target>
 <!--
@@ -40,18 +45,20 @@
 -->
 <target name="prepare">
 <mkdir dir="${build.home}"/>
-
+<mkdir dir="${build.classe.home}"/>
+<mkdir dir="${build.test.home}"/>
+<mkdir dir="${build.report.home}"/>
 <mkdir dir="${dist.home}"/>
 </target>
 <!--
  ==================== Compile Target ================================== 
 -->
 <target name="compile" depends="prepare" description="Compile Java sources">
-<javac srcdir="${src.home}" destdir="${build.home}" debug="${compile.debug}" deprecation="${compile.deprecation}" optimize="${compile.optimize}" includeantruntime="false" encoding="${javac.encoding}">
+<javac srcdir="${src.home}" destdir="${build.classe.home}" debug="${compile.debug}" deprecation="${compile.deprecation}" optimize="${compile.optimize}" includeantruntime="false" encoding="${javac.encoding}">
 <classpath refid="compile.classpath"/>
 </javac>
 <!-- Copy application resources -->
-<copy todir="${build.home}">
+<copy todir="${build.classe.home}">
 <fileset dir="${src.home}" excludes="**/*.java"/>
 </copy>
 </target>
@@ -63,7 +70,7 @@
 <fileset dir="${lib.home}"/>
 </copy>
 <!-- Create application JAR file -->
-<jar jarfile="${dist.home}/${app.fullname}.jar" basedir="${build.home}">
+<jar jarfile="${dist.home}/${app.fullname}.jar" basedir="${build.classe.home}">
 <manifest>
 <attribute name="Main-Class" value="Play"/>
 <!--
@@ -92,9 +99,36 @@
 <java jar="${dist.home}/${app.fullname}.jar" fork="true"/>
 </target>
 <!--
- ==================== Test Target ==================================
+ ==================== Compile-Test Target ==================================
 -->
-<target name="test" depends="compile">
-<!-- TODO faire ici avec lib junit-->
+<target name="compile-test" depends="compile" description="Compilation des tests avec la lib Junit">
+<javac srcdir="${test.home}" destdir="${build.test.home}" debug="${compile.debug}" deprecation="${compile.deprecation}" optimize="${compile.optimize}" includeantruntime="false" encoding="${javac.encoding}">
+<classpath refid="compile.classpath"/>
+<classpath path="${build.classe.home}"/>
+</javac>
+</target>
+<!-- 
+===================== Test Target===================================
+-->
+<target name="test" depends="compile-test" description="Execution des test unitaires">
+<junit printsummary="yes" haltonfailure="no">
+<classpath>
+<path refid="compile.classpath"/>
+<pathelement path="${build.classe.home}"/>
+<pathelement path="${build.test.home}"/>
+</classpath>
+<formatter type="xml"/>
+<batchtest fork="yes" todir="${build.report.home}">
+<fileset dir="${build.test.home}">
+<include name="**/*Test.class"/>
+</fileset>
+</batchtest>
+</junit>
+<junitreport todir="${build.report.home}">
+<fileset dir="${build.report.home}">
+<include name="TEST-*.xml"/>
+</fileset>
+<report format="frames" todir="${build.report.home}/html"/>
+</junitreport>
 </target>
 </project>
