@@ -20,32 +20,32 @@ public abstract class ModeleJeu extends ObservableCustom {
     /**
      * Liste des formes montrées au Joueur pour être mémorisée et les replacé
      */
-    private ArrayList<Forme> formesOriginales = new ArrayList<>();
+    protected ArrayList<Forme> formesOriginales = new ArrayList<>();
 
     /**
      * Liste des formes placées par le Joueur
      */
-    private ArrayList<Forme> formesUser = new ArrayList<>();
+    protected ArrayList<Forme> formesUser = new ArrayList<>();
 
     /**
      * Booléen représentant l'affichage des formes
      */
-    private boolean showFormes = true;
+    protected boolean showFormes = true;
 
     /**
      * Liste des double contenant les scores des différent jeu
      */
-    private final List<Double> scores = new ArrayList<>();
+    protected final List<Double> scores = new ArrayList<>();
 
     /**
      * entier représentant le tour courant
      */
-    private int currentTurn = 0;
+    protected int currentTurn = 0;
     
     /**
      * entier représentant le nombre de manche total
      */
-    private int nbManches = 3;
+    protected int nbManches = 3;
 
     private Dimension cadre;
 
@@ -56,17 +56,10 @@ public abstract class ModeleJeu extends ObservableCustom {
 
     /**
      * Méthode qui génère les Formes Originales du tour
-     * @param factory Factory utilisé pour créer les formes
      * @param n Nombre de formes a créer
      */
-    public void generateFormes(FormeFactory factory, int n) {
-        formesOriginales.clear();
-        for (int i = 0; i < n; i++) {
-            formesOriginales.add(makeForme(factory));
-        }
-        showFormes = true;
-        notifyObservers();
-    }
+    public abstract void generateFormes(int n);
+
 
     public abstract Forme makeForme(FormeFactory factory);
     /**
@@ -234,12 +227,10 @@ public abstract class ModeleJeu extends ObservableCustom {
      * @param factory Factory qui va fabriquer les Formes
      * @param nFormes nombre de formes a créer
      */
-    public void newRound(FormeFactory factory, int nFormes) {
+    public void newRound(int nFormes) {
         formesOriginales.clear();
         formesUser.clear();
-        for (int i = 0; i < nFormes; i++) {
-            formesOriginales.add(makeForme(factory));
-        }
+        this.generateFormes(nFormes);
         showFormes = true;
         observerNotifier();
     }
@@ -266,6 +257,10 @@ public abstract class ModeleJeu extends ObservableCustom {
             total += scores.get(i);
         }
         return total / n;
+    }
+
+    public List<Double> getScores() {
+        return scores;
     }
 
     /**

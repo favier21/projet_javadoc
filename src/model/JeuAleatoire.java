@@ -34,7 +34,27 @@ public class JeuAleatoire extends ModeleJeu{
         this.random.setSeed(seed);
     }
 
+    /**
+     * Méthode qui génère les Formes Originales du tour
+     * @param factory Factory utilisé pour créer les formes
+     * @param n Nombre de formes a créer
+     */
+    public void generateFormes(int n){
+        formesOriginales.clear();
+        ArrayList<FormeFactory> factories = new ArrayList<FormeFactory>();
+        for(FormeType formeType : FormeType.values()){
+            factories.add(formeType.getFactory());
+        }
+        FormeFactory factory = new FormeFactoryAlea(factories);
 
+
+        for (int i = 0; i < n; i++) {
+            formesOriginales.add(makeForme(factory));
+        }
+        showFormes = true;
+        notifyObservers();
+    }
+    
     public Forme makeForme(FormeFactory factory) {
         // TODO : pouvoir definir la taille de la forme en paramètre
         int maxSize = 200;

@@ -9,16 +9,12 @@ import view.*;
 
 public class Play{
     public static void main(String[] args) {
-        ModeleJeu modele = new JeuAleatoire(800, 600);
-        ViewJeu vue = new ViewJeu(modele);
-        ControllerJeu controleur = new ControllerJeu(modele, vue);
 
         JFrame frame = new JFrame("Game of Memory");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.add(vue);
+        Orchestrator orchestrator = new Orchestrator(frame);
         frame.pack();
         frame.setVisible(true);
 
-        controleur.startGame();
     }
 }
