@@ -78,14 +78,15 @@ public class ControllerJeu {
 
 
         modele.newRound(5);
+        if(modele instanceof JeuAleatoire) {
+            javax.swing.Timer timer = new javax.swing.Timer(1000, e -> {
+                modele.endShow();
+                vue.repaint();
+            });
+            timer.setRepeats(false);
+            timer.start();
+        }
 
-        // TODO: gérer le timer pour éviter que ce soit hard codded, et ajouter un bouton pour le start
-        javax.swing.Timer timer = new javax.swing.Timer(6000, e -> {
-            modele.endShow();
-            vue.repaint();
-        });
-        timer.setRepeats(false);
-        timer.start();
     }
 
 

@@ -120,12 +120,7 @@ public class Orchestrator {
                 else {
                     modele.finishRound();
                     controleur.launchRound();
-                    javax.swing.Timer timer = new javax.swing.Timer(6000, f -> {
-                        modele.endShow();
-                        vue.repaint();
-                    });
-                    timer.setRepeats(false);
-                    timer.start();
+
                 }
             });
         }
