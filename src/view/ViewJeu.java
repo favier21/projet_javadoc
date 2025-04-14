@@ -9,7 +9,6 @@ import javax.swing.*;
 
 /**
  * Classe représentant la vue du pattern MVC
- * @author Nicolas Galot
  */
 public class ViewJeu extends JPanel implements Observer {
 

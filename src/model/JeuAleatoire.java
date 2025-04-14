@@ -1,11 +1,9 @@
 
 package model;
 
-import util.*;
 
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.Rectangle;
 import java.util.*;
 
 import model.forme.Forme;
@@ -107,11 +105,9 @@ public class JeuAleatoire extends JeuFormes{
         return forme;
     }
     public void deleteForme(int x, int y) {
-        // System.out.println("on rentre bien dans la fonction supprimer, avec les coords " + x + " et " + y);
         Forme toDeletForme = null;
         for (Forme f : formesUser) {
 
-            // TODO: ajouter le moyen de ne supprimer que la forme sélectionné sinon on laisse pour la figure la pros proche la plus récente
             double dist = Math.hypot(x - f.getX(), y - f.getY());
             if (dist <= 50) {
                 toDeletForme = f;
@@ -164,7 +160,6 @@ public class JeuAleatoire extends JeuFormes{
             return 0;
         }
         double score = 0;
-        int i = 0;
         for(Forme fo : formesOriginales){
             double scoretmp=0;
             for(Forme fu : formesUser){

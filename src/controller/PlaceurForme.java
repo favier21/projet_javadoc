@@ -1,7 +1,6 @@
 package controller;
 
 import model.JeuFormes;
-//import model.ModeleJeu;
 import model.forme.Forme;
 import model.forme.FormeType;
 

@@ -2,17 +2,13 @@ package controller;
 
 import model.*;
 import model.forme.FormeType;
-import model.forme.factory.FormeFactory;
-import model.forme.factory.FormeFactoryAlea;
 import view.*;
 import java.awt.*;
-import java.util.*;
 import javax.swing.*;
 
 
 /**
  * Class qui permet de controler le jeu
- * @author Nicolas Galot, Hugo Favier
  */
 public class ControllerJeu {
 
@@ -75,9 +71,6 @@ public class ControllerJeu {
      * Méthode qui lance une manche et qui lance l'affichage des formes a deviner
      */
     public void launchRound(int nombreDeFormes) {
-        
-        // TODO: je sais que y a un moyen de le faire avec une class enumerate, pour éviter de devoir toujours faire ça ici en hard
-
 
         modele.turn(nombreDeFormes);
         if(modele instanceof JeuAleatoire) {

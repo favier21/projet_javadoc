@@ -2,7 +2,6 @@ package util;
 
 /**
  * Interface du pattern Observer
- * @author Nicolas Galot
  */
 public interface Observer {
     

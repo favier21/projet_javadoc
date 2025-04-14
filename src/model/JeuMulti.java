@@ -123,7 +123,6 @@ public class JeuMulti extends JeuFormes{
             formesj2.add(forme);
         }
         observerNotifier();
-        System.out.println(showFormes);
         return forme;
     }
     /**
@@ -149,7 +148,6 @@ public class JeuMulti extends JeuFormes{
             return 0;
         }
         double score = 0;
-        int i = 0;
         for(Forme fo : formesOriginales){
             double scoretmp=0;
             for(Forme fu : formesUser){

@@ -14,8 +14,8 @@ public class ViewMenu extends JPanel {
      * Constructeur du menu
      * C'est ici qu'on initialise les boutons du menu
      * Chaque bouton est associé à un jeu différent
-     * @see JeuAleatoire
-     * @see JeuMulti
+     * @see model.JeuAleatoire
+     * @see model.JeuMulti
      */
     public ViewMenu() {
         // Initialisation de la vue du menu

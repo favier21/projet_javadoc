@@ -4,7 +4,6 @@ import java.util.*;
 
 /**
  * Classe permettant d'utiliser le pattern Observer
- * @author Nicolas Galot
  */
 public abstract class ObservableCustom {
     

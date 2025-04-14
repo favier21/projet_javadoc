@@ -6,7 +6,6 @@ import javax.swing.JPanel;
 
 /**
  * Class qui permet de controler le jeu
- * @author Hugo Favier
  */
 public class ColorPicker extends JPanel{
 

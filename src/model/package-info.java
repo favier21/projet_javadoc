@@ -9,7 +9,7 @@
  * </u1>
  * <h2>Classes Principales</h2>
  * <u1>
- *  <li>{@link model.JeuForme} - Représente le modèle générale d'un jeu</li>
+ *  <li>{@link model.JeuFormes} - Représente le modèle générale d'un jeu</li>
  *  <li>{@link model.JeuAleatoire} - Représente le modèle d'un jeu générant des formes aléatoires</li>
  *  <li>{@link model.JeuMulti} - Représente le modèle d'un jeu Multijoeur</li>
  * 

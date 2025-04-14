@@ -6,7 +6,6 @@ import java.awt.Dimension;
 import java.util.*;
 
 import model.forme.Forme;
-import model.forme.factory.FormeFactory;
 
 import model.scoring.ScoringStrategy;
 
