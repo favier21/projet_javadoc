@@ -10,6 +10,13 @@ public class ViewMenu extends JPanel {
     private JButton jeu1;
     private JButton jeu2;
 
+    /**
+     * Constructeur du menu
+     * C'est ici qu'on initialise les boutons du menu
+     * Chaque bouton est associé à un jeu différent
+     * @see JeuAleatoire
+     * @see JeuMulti
+     */
     public ViewMenu() {
         // Initialisation de la vue du menu
         setPreferredSize(new Dimension(400, 300));
@@ -23,10 +30,18 @@ public class ViewMenu extends JPanel {
         jeu2.setBounds(50, 150, 200, 50);
         add(jeu2);
     }
+    /**
+     * Méthode qui permet de récupérer le bouton du jeu aléatoire
+     * @return le bouton du jeu aléatoire
+     */
     public JButton getJeu1() {
         
         return jeu1;
     }
+    /**
+     * Méthode qui permet de récupérer le bouton du jeu multi
+     * @return le bouton du jeu multi
+     */
     public JButton getJeu2() {
         return jeu2;
     }

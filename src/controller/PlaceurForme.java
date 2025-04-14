@@ -1,6 +1,7 @@
 package controller;
 
-import model.ModeleJeu;
+import model.JeuFormes;
+//import model.ModeleJeu;
 import model.forme.Forme;
 import model.forme.FormeType;
 
@@ -11,7 +12,7 @@ import java.awt.event.MouseEvent;
 import javax.swing.SwingUtilities;
 
 public class PlaceurForme extends MouseAdapter{
-    private final ModeleJeu modele;
+    private final JeuFormes modele;
 
     private FormeType forme;
 
@@ -24,7 +25,7 @@ public class PlaceurForme extends MouseAdapter{
     String mouseMode = "place";
     private Forme placedForme;
 
-    public PlaceurForme(ModeleJeu modele, FormeType formeSelected, Color couleur){
+    public PlaceurForme(JeuFormes modele, FormeType formeSelected, Color couleur){
         super();
         this.modele = modele;
         this.forme = formeSelected;
@@ -58,17 +59,10 @@ public class PlaceurForme extends MouseAdapter{
      */
     @Override
     public void mousePressed(MouseEvent e) {
-        System.err.println("on clique");
         if(SwingUtilities.isRightMouseButton(e)){
-            // Si le bouton droit est cliqué, on annule la sélection
-            Forme cliquee = modele.getFormeUserNear(e.getX(), e.getY());
+            Forme cliquee = modele.getFormeNear(e.getX(), e.getY());
             if(cliquee != null){
-                // Si la forme est déjà placée, on la retire
-                this.modele.removeFormesUser(cliquee);
-            }
-            else{
-                // Sinon, on annule la sélection
-                System.out.println("aucune forme");
+                this.modele.deleteForme(cliquee);
             }
             this.placedForme = null;
             this.mouseMode = "remove";
@@ -77,7 +71,7 @@ public class PlaceurForme extends MouseAdapter{
         else if(SwingUtilities.isLeftMouseButton(e)){
             // Si le bouton gauche est cliqué, on place la forme
 
-            Forme cliquee = modele.getFormeUserNear(e.getX(), e.getY());
+            Forme cliquee = modele.getFormeNear(e.getX(), e.getY());
             if(cliquee != null){
                 // Si la forme est déjà placée, on modifie ça position
                 this.x = cliquee.getX();
@@ -92,7 +86,7 @@ public class PlaceurForme extends MouseAdapter{
                 this.placedForme = forme.getFactory().createForme(this.x, this.y, this.couleur, this.x, this.y);
             }
             
-            this.modele.addFormesUser(this.placedForme);
+            this.modele.addForme(this.placedForme);
             
         }
 
@@ -105,7 +99,6 @@ public class PlaceurForme extends MouseAdapter{
     @Override
     public void mouseReleased(MouseEvent e) {
         // Enregistre le point de fin
-        System.err.println("on relache");
         if(mouseMode.equals("move")){
             int[] center = this.placedForme.getCenter();
             int x_2 = center[0];
@@ -114,7 +107,6 @@ public class PlaceurForme extends MouseAdapter{
             this.placedForme.setY(e.getY() - y_2); 
         }
         else if (mouseMode.equals("place")){
-            System.out.println("on place");
             this.placedForme.setOffset(e.getX(), e.getY());
         }
         this.placedForme = null;
@@ -130,7 +122,6 @@ public class PlaceurForme extends MouseAdapter{
         // Met à jour le point de fin en temps réel
         switch (mouseMode) {
             case "move":
-                System.out.println("on deplace");
                 int[] center = this.placedForme.getCenter();
                 int x_2 = center[0];
                 int y_2 = center[1];
@@ -142,7 +133,6 @@ public class PlaceurForme extends MouseAdapter{
                 modele.observerNotifier();
                 break;
             case "place":
-                System.out.println("on place");
                 // Mise à jour des coordonnées
                 this.placedForme.setOffset(e.getX(), e.getY());
 

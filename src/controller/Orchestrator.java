@@ -1,24 +1,41 @@
 package controller;
 
 import java.awt.Frame;
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.JOptionPane;
 
 import model.JeuAleatoire;
+import model.JeuFormes;
 import model.JeuMulti;
-import model.ModeleJeu;
+//import model.JeuMulti;
+//import model.ModeleJeu;
 import view.ViewJeu;
 import view.ViewMenu;
 
+/**
+ * La classe Orchestrator est responsable de la gestion du déroulement de l'application,
+ * y compris l'initialisation du menu, le démarrage du jeu, la gestion du comportement
+ * de fin de manche et la fin du jeu. Elle agit comme un contrôleur central qui coordonne
+ * l'interaction entre les composants modèle, vue et contrôleur.
+ */
 public class Orchestrator {
 
     private Frame frame;
 
-    private ModeleJeu modele;
+    private JeuFormes modele;
     private ViewJeu vue;
     private ControllerJeu controleur;
 
+    public static int NOMBREDEFORMES = 5;
+    public static int NOMBREDEMANCHES = 5;
+
+
+    /**
+     * Constructeur de la classe
+     * @param frame La fenêtre principale
+     */
     public Orchestrator(Frame frame) {
 
         this.frame = frame;
@@ -27,6 +44,11 @@ public class Orchestrator {
         
     }
 
+    /**
+     * Méthode qui initialise le menu
+     * Elle crée une instance de ViewMenu et l'ajoute à la fenêtre principale
+     * Elle définit également les actions des boutons du menu
+     */
     public void initializeMenu(){
         ViewMenu vueMenu = new ViewMenu();
         frame.add(vueMenu);
@@ -35,7 +57,7 @@ public class Orchestrator {
         //devrais etre fait avec un Enum mais ça impliquerait d'ajouter une classe jeu similaire à FormeType
         vueMenu.getJeu1().addActionListener(e -> {
             vueMenu.setVisible(false);
-            this.modele = new JeuAleatoire(800, 600);
+            this.modele = new JeuAleatoire(800, 600,NOMBREDEMANCHES);
             frame.remove(vueMenu);
             startGame();
 
@@ -43,13 +65,19 @@ public class Orchestrator {
 
         vueMenu.getJeu2().addActionListener(e -> {
             vueMenu.setVisible(false);
-            this.modele = new JeuMulti(800, 600);
+            this.modele = new JeuMulti(800, 600,NOMBREDEMANCHES);
             frame.remove(vueMenu);
             startGame();
         });
     }
 
-
+    /**
+     * Méthode qui démarre le jeu
+     * Elle crée une instance de ViewJeu et l'ajoute à la fenêtre principale
+     * Elle définit également le comportement de fin de manche et démarre le contrôleur
+     * @see ViewJeu
+     * @see ControllerJeu
+     */
     public void startGame() {
         this.vue = new ViewJeu(modele);
         frame.setSize(this.vue.getPreferredSize());
@@ -58,52 +86,26 @@ public class Orchestrator {
         setEndRoundBeaviour();
         frame.add(this.vue);
         this.controleur = new ControllerJeu(modele, vue);
-        this.controleur.startGame();
-        controleur.startGame();
+        this.controleur.startGame(NOMBREDEFORMES);
     }
+    /**
+     * Méthode qui renvoie la vue du jeu
+     * @see ViewJeu
+     * @return la vue du jeu
+     */
     public ViewJeu getVue() {
         return this.vue;
     }
 
+    /**
+     * Méthode qui définit le comportement de fin de manche
+     * Elle ajoute un ActionListener au bouton de fin de manche
+     * celle ci est différente selon le mode de jeu
+     * @see JeuAleatoire
+     * @see JeuMulti
+     */
     public void setEndRoundBeaviour(){
-        if(modele instanceof JeuMulti){
-            vue.getBoutonFin().addActionListener(e -> {
-                double nextplayer = modele.finishRound();
-
-                double score = modele.evaluate();
-                if(score >= 0){
-                    JOptionPane.showMessageDialog(null, "Score de la manche :" + score + "/ 100\n c'est au tour de " + (int)(nextplayer+1) + " de jouer");
-                    
-                }
-                else{
-                    throw new IllegalStateException("Impossible de finir la manche");
-                }
-                if (modele.isLastRound()) {
-                    List<Double> scores = modele.getScores();
-                    double average1 = 0;
-                    double average2 = 0;
-                    for(int i = 0; i < scores.size(); i++){
-                        if(i%2 == 0){
-                            average1+= scores.get(i);
-                        }
-                        else{
-                            average2+= scores.get(i);
-                        }
-                    }
-                    average1 /= (scores.size()/2);
-                    average2 /= (scores.size()/2);
-
-                    
-                    JOptionPane.showMessageDialog(null, "Partie terminée.\n Score moyen du joueur 1 : " + average1 + " / 100\nScore moyen du joueur 2 : " + average2 + " / 100");                     
-                    endGame();
-                }
-                else {
-                    modele.finishRound();
-                    controleur.launchRound();
-                }
-            });
-        }
-        else if(modele instanceof JeuAleatoire){
+        if(modele instanceof JeuAleatoire){
             vue.getBoutonFin().addActionListener(e -> {
                 double score = modele.evaluate();
                 if(score >= 0){
@@ -112,21 +114,72 @@ public class Orchestrator {
                 else{
                     throw new IllegalStateException("Impossible de finir la manche");
                 }
-                if (modele.isLastRound()) {
-                    double average = modele.averageScore();
+                if (modele.isOver()) {
+                    double average = averageScore(modele.getScores());
                     JOptionPane.showMessageDialog(null, "Partie terminée.\n Score moyen : " + average + " / 100");
                     endGame();
                 }
                 else {
-                    modele.finishRound();
-                    controleur.launchRound();
+                    modele.isOver();
+                    controleur.launchRound(NOMBREDEFORMES);
+                }
+            });
+        }
+        else if(modele instanceof JeuMulti){
+            JeuMulti modele = (JeuMulti) this.modele;
+            vue.getBoutonFin().addActionListener(e -> {
+                if(modele.getJoueurActuel() == modele.getTesteurActuel()){
+                    modele.hideFormes();
+                    modele.setJoueurActuel((modele.getJoueurActuel()+1)%2);
+                    JOptionPane.showMessageDialog(null, "C'est au tour du joueur "+ (modele.getJoueurActuel()+1) +" de jouer");
+                    
+                }
+                else{
+                    double score = modele.evaluate();
+                    if(score >= 0){
+                        JOptionPane.showMessageDialog(null, "Score de la manche :" + score + "/ 100\n");
+                        modele.showFormes();
+                        }
+                    else{
+                        throw new IllegalStateException("Impossible de finir la manche");
+                    }
+                    if (modele.isOver()) {
+                        ArrayList<Double> scores1 = new ArrayList<>();
+                        ArrayList<Double> scores2 = new ArrayList<>();
+                        boolean joueur1 = true;
+                        for (double s : modele.getScores()) {
+                            if(s == -1.){
+                                joueur1 = false;
+                            }
+                            if(joueur1){
+                                scores1.add(s);
+                            }
+                            else{
+                                scores2.add(s);
+                            }
 
+                        }
+
+                        JOptionPane.showMessageDialog(null, "Partie terminée.\n Score moyen du joueur1: " + averageScore(scores1) + " / 100\n Score moyen du joueur2: " + averageScore(scores2) + " / 100");
+                        endGame();
+                    }
+                    else {
+                        controleur.launchRound(NOMBREDEFORMES);
+
+                    }
+                    modele.switchTesteur();
+                    modele.setJoueurActuel(modele.getTesteurActuel());
                 }
             });
         }
     }
 
-
+    /**
+     * Méthode qui termine le jeu
+     * Elle supprime la vue du jeu de la fenêtre principale et réinitialise les références
+     * @see ViewJeu
+     * @see ViewMenu
+     */
     public void endGame() {
         vue.setVisible(false);
         vue.removeAll();
@@ -137,4 +190,15 @@ public class Orchestrator {
         initializeMenu();
         
     }
+    
+    public double averageScore(List<Double> scores) {
+        int n = scores.size();
+        double total = 0.;
+        for (double score : scores) {
+            total += score;
+
+        }
+        return total / n;
+    }
+    
 }

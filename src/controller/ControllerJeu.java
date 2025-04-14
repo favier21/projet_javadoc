@@ -16,10 +16,11 @@ import javax.swing.*;
  */
 public class ControllerJeu {
 
+    public static final int TIMER = 6000;
     /**
      * Modele du jeu
      */
-    private final ModeleJeu modele;
+    private final JeuFormes modele;
     
     /**
      * Vue du jeu
@@ -37,7 +38,7 @@ public class ControllerJeu {
      * @param modele modele que le contrôleur 
      * @param vue vue ou le controle s'effectue
      */
-    public ControllerJeu(ModeleJeu modele, ViewJeu vue) {
+    public ControllerJeu(JeuFormes modele, ViewJeu vue) {
         this.modele = modele;
         this.vue = vue;
 
@@ -65,28 +66,29 @@ public class ControllerJeu {
     /**
      * Méthode pour lancer la partie
      */
-    public void startGame() {
-        launchRound();
+    public void startGame(int nombreDeFormes) {
+        modele.start(nombreDeFormes);
+        launchRound(nombreDeFormes);
     }
 
     /**
      * Méthode qui lance une manche et qui lance l'affichage des formes a deviner
      */
-    public void launchRound() {
+    public void launchRound(int nombreDeFormes) {
         
         // TODO: je sais que y a un moyen de le faire avec une class enumerate, pour éviter de devoir toujours faire ça ici en hard
 
 
-        modele.newRound(5);
+        modele.turn(nombreDeFormes);
         if(modele instanceof JeuAleatoire) {
-            javax.swing.Timer timer = new javax.swing.Timer(1000, e -> {
-                modele.endShow();
+            javax.swing.Timer timer = new javax.swing.Timer(TIMER, e -> {
+                modele.hideFormes();
                 vue.repaint();
             });
             timer.setRepeats(false);
             timer.start();
         }
-
+        
     }
 
 

@@ -16,7 +16,7 @@ public class ViewJeu extends JPanel implements Observer {
     /**
      * Modele du pattern MVC
      */
-    private final ModeleJeu modele;
+    private final JeuFormes modele;
 
     /**
      * Selector pour choisir la forme a dessiner
@@ -35,7 +35,7 @@ public class ViewJeu extends JPanel implements Observer {
      * Constructeur de la classe
      * @param modele Modele a écouter
      */
-    public ViewJeu(ModeleJeu modele) {
+    public ViewJeu(JeuFormes modele) {
         this.modele = modele;
         modele.addObserver(this);
         setPreferredSize(this.modele.getCadre());
