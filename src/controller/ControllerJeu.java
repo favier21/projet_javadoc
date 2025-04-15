@@ -8,30 +8,34 @@ import javax.swing.*;
 
 
 /**
- * Class qui permet de controler le jeu
+ * Class qui permet de controler le jeu.
  */
 public class ControllerJeu {
 
+    /**
+     * Temps d'attente avant la disparition des formes.
+     */
     public static final int TIMER = 6000;
     /**
-     * Modele du jeu
+     * Modèle du jeu.
      */
     private final JeuFormes modele;
     
     /**
-     * Vue du jeu
+     * Vue du jeu.
      */
     private final ViewJeu vue;
 
     /**
-     * Placeur de forme
+     * Placeur de forme.
+     * Décrit les comportements de la souris.
      */
     private PlaceurForme placeur ;
 
 
     /**
-     * Constructeur de la classe
-     * @param modele modele que le contrôleur 
+     * Constructeur de la classe.
+     * @param modele Modèle à contrôler
      * @param vue vue ou le controle s'effectue
      */
     public ControllerJeu(JeuFormes modele, ViewJeu vue) {
@@ -60,7 +64,8 @@ public class ControllerJeu {
     }
 
     /**
-     * Méthode pour lancer la partie
+     * Méthode pour lancer la partie.
+     * @param nombreDeFormes Le nombre de formes à afficher
      */
     public void startGame(int nombreDeFormes) {
         modele.start(nombreDeFormes);
@@ -68,7 +73,8 @@ public class ControllerJeu {
     }
 
     /**
-     * Méthode qui lance une manche et qui lance l'affichage des formes a deviner
+     * Méthode qui lance une manche et qui lance l'affichage des formes a deviner.
+     * @param nombreDeFormes Le nombre de formes à afficher
      */
     public void launchRound(int nombreDeFormes) {
 

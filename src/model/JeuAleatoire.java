@@ -12,43 +12,58 @@ import model.forme.factory.FormeFactory;
 import model.forme.factory.FormeFactoryAlea;
 
 
-
+/**
+ * Classe JeuAleatoire définissant le comportement d'un jeu de mémorisation avec des formes générées aléatoirement.
+ * @see JeuFormes
+ */
 public class JeuAleatoire extends JeuFormes{
 
     private Random random;
 
     /**
-     * Liste des formes montrées au Joueur pour être mémorisée et les replacé
+     * Liste des formes montrées au Joueur pour être mémorisée et les replacé.
      */
     protected ArrayList<Forme> formesOriginales = new ArrayList<>();
 
     /**
-     * Liste des formes placées par le Joueur
+     * Liste des formes placées par le Joueur, permet de les differencier des formes montrées.
      */
     protected ArrayList<Forme> formesUser = new ArrayList<>();
 
     /**
-     * Booléen représentant l'affichage des formes
+     * Booléen représentant l'affichage des formes.
      */
     protected boolean showFormes = true;
 
     /**
-     * Liste des double contenant les scores des différent jeu
+     * Liste des double contenant les scores des différent jeu.
      */
     protected final List<Double> scores = new ArrayList<>();
 
-
+    /**
+     * Constructeur Principal de la classe.
+     * @param longueur longueur du plateau dans lequel les formes sont créés
+     * @param largeur largeur du plateau dans lequel les formes sont créés
+     * @param nombreDeManches Nombre de manches à jouer (fournis par l'orchestrateur)
+     */
     public JeuAleatoire(int longueur, int largeur, int nombreDeManches) {
         super(new Dimension(longueur, largeur), nombreDeManches);
         this.random = new Random();
     }
+    /**
+     * Constructeur de la classe permettant de donner une seed pour l'aléatoire.
+     * @param longueur longueur du plateau dans lequel les formes sont créés
+     * @param largeur largeur du plateau dans lequel les formes sont créés
+     * @param nombreDeManches Nombre de manches à jouer (fournis par l'orchestrateur)
+     * @param seed Graine servant à générer des formes aléatoires
+     */
     public JeuAleatoire(int longueur, int largeur, int nombreDeManches, long seed) {
         this(longueur, largeur,nombreDeManches);
         this.random.setSeed(seed);
     }
 
     /**
-     * Méthode qui génère les Formes Originales du tour
+     * Méthode qui génère les Formes Originales du tour.
      * @param n Nombre de formes a créer
      */
     public void generateFormes(int n){
@@ -67,6 +82,10 @@ public class JeuAleatoire extends JeuFormes{
         notifyObservers();
     }
     
+    /**
+     * Méthode qui génère une forme aléatoirement à partir de sa factory.
+     * @param factory factory permettant de créer la forme
+     */
     public Forme makeForme(FormeFactory factory) {
         // TODO : pouvoir definir la taille de la forme en paramètre
         int maxSize = 200;
@@ -83,11 +102,19 @@ public class JeuAleatoire extends JeuFormes{
         return factory.createForme(x, y, couleur, x2, y2);
     }
 
+    /**
+     * Méthode démarant un tour. Pour un jeu random, elle équivaux à commencer directement le premier tour.
+     * @param nombreDeFormes Nombre de formes a créer
+     */
     @Override
     public void start(int nombreDeFormes) {
         this.turn(nombreDeFormes);
     }
 
+    /**
+     * Méthode initialisant le modèle pour un nouveau tour.
+     * @param nombreDeFormes Nombre de formes a créer
+     */
     @Override
     public void turn(int nombreDeFormes) {
         formesOriginales.clear();
@@ -98,12 +125,22 @@ public class JeuAleatoire extends JeuFormes{
         super.turn(nombreDeFormes);
     }
 
+    /**
+     * Méthode ajoutant la forme aux formes faites par le joueur.
+     * @param forme La forme faite par l'utilisateur à placer
+     */
     @Override
     public Forme addForme(Forme forme) {
         formesUser.add(forme);
         notifyObservers();
         return forme;
     }
+    
+    /**
+     * Méthode qui supprime la forme la plus proche des coordonnées données. Pour un jeu aléatoire, seules les pièces du joueur sont supprimable.
+     * @param x abscisse des coordonnées
+     * @param y ordonnée des coordonnées
+     */
     public void deleteForme(int x, int y) {
         Forme toDeletForme = null;
         for (Forme f : formesUser) {
@@ -120,12 +157,21 @@ public class JeuAleatoire extends JeuFormes{
         }
         
     }
-
+    
+    /**
+     * Méthode qui supprime la forme donnée. Pour un jeu aléatoire, seules les pièces du joueur sont supprimable.
+     * @param forme La forme à supprimer
+     */
     public void deleteForme(Forme forme) {
         formesUser.remove(forme);
         notifyObservers();
     }
-
+    /**
+     * Méthode qui renvoie la Forme la première forme qui contient les coordonnées. Seules les pièces du joueur sont récupérables de cette manière.
+     * @param x abscisse des coordonnées 
+     * @param y ordonnées des coordonées
+     * @return La première Forme qui contient les coordonnées ou null si il n'y a aucune Forme a ces coordonnées
+     */
     @Override
     public Forme getFormeNear(int x, int y) {
         for (int i = formesUser.size()-1; i >= 0; i--) {
@@ -137,24 +183,43 @@ public class JeuAleatoire extends JeuFormes{
         return null;
     }
 
+    /**
+     * Méthode qui renvoie la liste des Formes à afficher. Permet de cacher les pieces appres un certain temps.
+     * @return La liste des formes à afficher
+     */
     public ArrayList<Forme> getFormesShown(){
         return showFormes ? formesOriginales : formesUser;
     }
 
+    /**
+     * Méthode qui cache les formes générées.
+     */
     @Override
     public void hideFormes() {
         showFormes = false;
         formesUser.clear();
         notifyObservers();
     }
+    /**
+     * Méthode qui affiche les formes générées.
+     */
     @Override
     public void showFormes() {
         showFormes = true;
         notifyObservers();
     }
+    /**
+     * Méthode qui renvoie la liste des scores.
+     * @return La liste des scores
+     */
     public List<Double> getScores() {
         return this.scores;
     }
+    /**
+     * Méthode qui évalue le score du joueur.
+     * Ajoute également le score à la liste des scores du joueur.
+     * @return le score du joueur
+     */
     public double evaluate() {
         if(formesUser.size()==0){
             return 0;

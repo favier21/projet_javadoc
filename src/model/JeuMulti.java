@@ -6,22 +6,49 @@ import java.util.*;
 
 import model.forme.Forme;
 
+/**
+ * Classe JeuMulti définissant le comportement d'un jeu de mémorisation avec des formes générées à tour de rôle par deux joueurs.
+ * @see JeuFormes
+ */
 public class JeuMulti extends JeuFormes{
     
+    /**
+     * Formes du joueur 1
+     */
     private ArrayList<Forme> formesj1;
+    /**
+     * Formes du joueur 2
+     */
     private ArrayList<Forme> formesj2;
 
+    /**
+     * Score du joueur 1
+     */
     private List<Double> scoresj1;
+     /**
+     * Score du joueur 2
+     */
     private List<Double> scoresj2;
 
+     /**
+     * Nombre correspondant au Joueur qui créait les formes à reproduire
+     */
     private int testeurActuel;
+    /**
+     * Nombre correspondant au Joueur pouvant placer des formes
+     */
     private int joueurActuel;
+    /**
+     * Nombre de formes maximum pouvant être créés.
+     */
     private int limiteFormes;
 
+    /**
+     * Variable définissant si les formes du joueur testeur sont affichées ou non
+     */
     private boolean showFormes;
     /**
-     * Constructeur de la classe Multi
-     * @see JeuFormes
+     * Constructeur de la classe JeuMulti.
      * @param longueur Longueur du cadre
      * @param largeur Largeur du cadre
      * @param nombreDeManches Nombre de manches
@@ -39,7 +66,7 @@ public class JeuMulti extends JeuFormes{
 
     }
     /**
-     * Méthode qui démarre le jeu
+     * Méthode qui démarre le jeu.
      * @param nombreDeFormes Nombre de formes maximale qu'un joueur peut placer
      */
     public void start(int nombreDeFormes) {
@@ -60,21 +87,21 @@ public class JeuMulti extends JeuFormes{
         super.turn(nombreDeFormes);
     }
     /**
-     * Getter du joueur placant les formes à retenir
+     * Getter du joueur plaçant les formes à retenir.
      * @return le joueur qui doit placer les formes
      */
     public int getTesteurActuel(){
         return this.testeurActuel;
     }
     /**
-     * Getter du joueur courant
+     * Getter du joueur courant.
      * @return le joueur courant
      */
     public int getJoueurActuel(){
         return this.joueurActuel;
     }
     /**
-     * Setter du joueur courant
+     * Setter du joueur courant.
      * @param joueur le joueur courant
      */
     public void setJoueurActuel(int joueur){
@@ -89,7 +116,7 @@ public class JeuMulti extends JeuFormes{
     }
 
     /**
-     * Méthode qui renvoie la liste des Formes à afficher
+     * Méthode qui renvoie la liste des Formes à afficher.
      * @return La liste des formes à afficher
      */
     public ArrayList<Forme> getFormesShown(){
@@ -105,7 +132,7 @@ public class JeuMulti extends JeuFormes{
         return formesj1;
     }
     /**
-     * Méthode ajoute une forme au joueur courant
+     * Méthode ajoute une forme au joueur courant.
      * @param forme La forme à ajouter
      * @return La forme ajoutée ou null si le joueur a déjà atteint la limite de formes
      */
@@ -126,7 +153,7 @@ public class JeuMulti extends JeuFormes{
         return forme;
     }
     /**
-     * Méthode qui évalue le score du joueur testé
+     * Méthode qui évalue le score du joueur testé.
      * Ajoute le score à la liste des scores du joueur
      * @return le score du joueur testé
      */
@@ -166,7 +193,7 @@ public class JeuMulti extends JeuFormes{
 
 
     /**
-     * Méthode qui supprime la forme la plus proche des coordonnées données
+     * Méthode qui supprime la forme la plus proche des coordonnées données.
      * @param x abscisse des coordonnées
      * @param y ordonnée des coordonnées
      */
@@ -195,7 +222,7 @@ public class JeuMulti extends JeuFormes{
         
     }
     /**
-     * Méthode qui supprime la forme donnée
+     * Méthode qui supprime la forme donnée.
      * @param forme La forme à supprimer
      */
     public void deleteForme(Forme forme){
@@ -207,7 +234,7 @@ public class JeuMulti extends JeuFormes{
         notifyObservers();
     }
     /**
-     * Méthode qui renvoie la Forme la première forme qui contient les coordonnées
+     * Méthode qui renvoie la Forme la première forme qui contient les coordonnées.
      * @param x abscisse des coordonnées
      * @param y ordonnées des coordonées
      * @return La première Forme qui contient les coordonnées ou null si il n'y a aucune Forme a ces coordonnées
@@ -232,7 +259,7 @@ public class JeuMulti extends JeuFormes{
     }
 
     /**
-     * Méthode qui cache les formes du testeur
+     * Méthode qui cache les formes du testeur.
      */
     @Override
     public void hideFormes() {
@@ -245,7 +272,7 @@ public class JeuMulti extends JeuFormes{
         notifyObservers();
     }
     /**
-     * Méthode qui affiche les formes du testeur
+     * Méthode qui affiche les formes du testeur.
      */
     @Override
     public void showFormes() {
@@ -254,9 +281,9 @@ public class JeuMulti extends JeuFormes{
     }
 
     /**
-     * Méthode qui renvoie la liste des scores
-     * la liste est séparée par un -1
-     * Le premier joueur est à gauche et le second à droite
+     * Méthode qui renvoie la liste des scores.
+     * la liste est séparée par un -1.
+     * Le premier joueur est à gauche et le second à droite.
      * @return La liste des scores
      */
     @Override

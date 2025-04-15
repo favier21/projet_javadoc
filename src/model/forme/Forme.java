@@ -11,6 +11,7 @@ public interface Forme {
 
     /**
      * Méthode pour afficher la figure
+     * @param g Composant permettant de dessiner des formes
      */
     public void draw(Graphics g);
 
@@ -77,6 +78,7 @@ public interface Forme {
 
     /**
      * Méthode qui renvoie la couleur de la forme
+     * @return La couleur de la forme
      */
     public Color getCouleur();
 

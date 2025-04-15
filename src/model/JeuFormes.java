@@ -9,6 +9,9 @@ import model.forme.Forme;
 
 import model.scoring.ScoringStrategy;
 
+/**
+ * Classe abstraite JeuFormes définissant le comportement générale d'un jeu de mémorisation.
+ */
 public abstract class JeuFormes extends ObservableCustom {
     /**
      * Stratégie de scoring utilisée pour évaluer les formes
@@ -65,6 +68,7 @@ public abstract class JeuFormes extends ObservableCustom {
 
     /**
      * Méthode qui renvoie la liste des Formes à afficher selon l'argument showFormes
+     * @param forme La forme à ajouter
      * @return La liste des formes à afficher
      */
     public abstract Forme addForme(Forme forme);
@@ -89,28 +93,48 @@ public abstract class JeuFormes extends ObservableCustom {
      */
     public abstract Forme getFormeNear(int x, int y) ;
 
+    /**
+     * Méthode vérifiant si tous les tours se sont écoulés
+     * @return true si la partie est terminée
+     */
     public boolean isOver(){
         return this.currentTurn >= this.nbTurns;
     }
-
+    /**
+     * Méthode qui Définie la stratégie utilisé pour calculer les scores
+     * @param scoringStrategy La stratégie choisie
+     */
     public void setScoringStrategy(ScoringStrategy scoringStrategy) {
         this.scoringStrategy = scoringStrategy;
     }
 
     /**
-     * Méthode qui renvoie le score obtenu durant la manche, en fonction de la position de la forme et de sa taille
+     * Méthode qui renvoie le score obtenu durant la manche, en fonction de la position de la forme et de sa taille.
      * @return le score obtenu sur ce round
      */
     public abstract double evaluate();
 
+    /**
+     * Méthode qui renvoie les dimensions du cadre du modèle. Permet de définir la taille de la vue.
+     * @return Les dimensions du cadre du modèle
+     */
     public Dimension getCadre() {
         return cadre;
     }
-    
+    /**
+     * Méthode qui renvoie la liste des scores.
+     * @return La liste des scores
+     */
     public abstract List<Double> getScores();
 
+    /**
+     * Méthode qui cache des formes.
+     */
     public abstract void hideFormes() ;
     
+    /**
+     * Méthode qui affiche des formes.
+     */
     public abstract void showFormes() ;
     /**
      * Méthode pour notifier aux autres observer

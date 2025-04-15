@@ -10,20 +10,61 @@ import java.awt.event.MouseEvent;
 
 import javax.swing.SwingUtilities;
 
+/**
+* Classe décrivant le comportement de la souris dans la fenêtre.
+* Elle est utilisé pour créer des formes ou les déplacer.
+ */
 public class PlaceurForme extends MouseAdapter{
+    /**
+     * Modèle du jeu.
+     */
     private final JeuFormes modele;
 
+    /**
+     * Le type de forme sélectionne dans le selector.
+     * @see view.Selector
+     */
     private FormeType forme;
 
+    /**
+     * Position x de la forme placée.
+     */
     private int x;
+    /**
+     * Position y de la forme placée.
+     */
     private int y;
+    /**
+     * Couleur de la forme placée.
+     */
     private Color couleur;
+    /**
+     * Position x du pointeur lors d'un drag and drop. Sert à définir la taille des formes créés.
+     */
     private int x2;
+    
+    /**
+     * Position y du pointeur lors d'un drag and drop. Sert à définir la taille des formes créés.
+     */
     private int y2;
 
-    String mouseMode = "place";
+    /**
+     * Chaine de caractère permetant de reconaitre l'état de la souris.
+     */
+    private String mouseMode = "place";
+
+    /**
+     * L'objet Forme sélectionné.
+     * Peut être modifié tant qu'il est accessible sur la fenêtre.
+     */
     private Forme placedForme;
 
+    /**
+     * Constructeur de la classe PlaceurForme.
+     * @param modele Le modèle du jeu
+     * @param formeSelected Le type de forme sélectionne dans le selector
+     * @param couleur La couleur sélectionne dans les outils
+     */
     public PlaceurForme(JeuFormes modele, FormeType formeSelected, Color couleur){
         super();
         this.modele = modele;
@@ -36,15 +77,15 @@ public class PlaceurForme extends MouseAdapter{
     }
 
     /**
-     * Définit la forme sélectionnée
-     * @param forme La forme sélectionnée
+     * Définit la forme sélectionnée.
+     * @param formeSelected La forme sélectionnée
      */
     public void setForme(FormeType formeSelected) {
         this.forme = formeSelected;
     }
 
     /**
-     * Définit la couleur de la forme
+     * Définit la couleur de la forme.
      * @param couleur La couleur de la forme
      */
     public void setCouleur(Color couleur) {
@@ -53,7 +94,7 @@ public class PlaceurForme extends MouseAdapter{
 
 
     /**
-     * Gère le début du drag (mousePressed)
+     * Gère le début du drag (mousePressed).
      * @param e L'événement de clic de la souris
      */
     @Override
@@ -92,7 +133,7 @@ public class PlaceurForme extends MouseAdapter{
     }
 
     /**
-     * Gère la fin du drag (mouseReleased)
+     * Gère la fin du drag (mouseReleased).
      * @param e L'événement de relâchement de la souris
      */
     @Override
@@ -113,7 +154,7 @@ public class PlaceurForme extends MouseAdapter{
     }
 
     /**
-     * Gère le drag en temps réel (mouseDragged)
+     * Gère le drag en temps réel (mouseDragged).
      * @param e L'événement de déplacement de la souris
      */
     @Override
@@ -142,23 +183,48 @@ public class PlaceurForme extends MouseAdapter{
         }
 
     }
-
+    /**
+     * Méthode qui place la forme sélectionnée.
+     * @return La forme placée
+     */
     public Forme place() {
         return this.placedForme;
     }
 
+    /**
+     * Getter renvoyant la position x.
+     * @return La position x de la forme
+     */
     public int getX() {
         return this.x;
     }
+    /**
+     * Getter renvoyant la position y.
+     * @return La position y de la forme
+     */
     public int getY() {
         return this.y;
     }
+    /**
+     * Getter renvoyant la position x de la souris au placement de la forme.
+     * Permet de calculer la taille de la forme.
+     * @return La position x de la forme
+     */
     public int getX2() {
         return this.x2;
     }
+    /**
+     * Getter renvoyant la position y de la souris au placement de la forme.
+     * Permet de calculer la taille de la forme.
+     * @return La position y de la forme
+     */
     public int getY2() {
         return this.y2;
     }
+    /**
+     * Getter renvoyant la couleur selectionnée dans les outils.
+     * @return La couleur
+     */
     public Color getCouleur() {
         return this.couleur;
     }

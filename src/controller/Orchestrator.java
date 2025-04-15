@@ -9,8 +9,6 @@ import javax.swing.JOptionPane;
 import model.JeuAleatoire;
 import model.JeuFormes;
 import model.JeuMulti;
-//import model.JeuMulti;
-//import model.ModeleJeu;
 import view.ViewJeu;
 import view.ViewMenu;
 
@@ -22,13 +20,33 @@ import view.ViewMenu;
  */
 public class Orchestrator {
 
+    /**
+     * Fenêtre dans laquelle le jeu est créé
+     */
     private Frame frame;
 
+    /**
+     * Modele du jeu
+     */
     private JeuFormes modele;
+
+    /**
+     * Vue du jeu
+     */
     private ViewJeu vue;
+
+    /**
+     * Controleur du jeu
+     */
     private ControllerJeu controleur;
 
+    /**
+     * Nombre de formes maximum qu'un joueur puisse créer
+     */
     public static int NOMBREDEFORMES = 5;
+    /**
+     * Nombre de manche à jouer
+     */
     public static int NOMBREDEMANCHES = 5;
 
 
@@ -45,9 +63,9 @@ public class Orchestrator {
     }
 
     /**
-     * Méthode qui initialise le menu
-     * Elle crée une instance de ViewMenu et l'ajoute à la fenêtre principale
-     * Elle définit également les actions des boutons du menu
+     * Méthode qui initialise le menu.
+     * Elle crée une instance de ViewMenu et l'ajoute à la fenêtre principale.
+     * Elle définit également les actions des boutons du menu.
      */
     public void initializeMenu(){
         ViewMenu vueMenu = new ViewMenu();
@@ -72,11 +90,11 @@ public class Orchestrator {
     }
 
     /**
-     * Méthode qui démarre le jeu
-     * Elle crée une instance de ViewJeu et l'ajoute à la fenêtre principale
-     * Elle définit également le comportement de fin de manche et démarre le contrôleur
-     * @see ViewJeu
-     * @see ControllerJeu
+     * Méthode qui démarre le jeu.
+     * Elle crée une instance de ViewJeu et l'ajoute à la fenêtre principale.
+     * Elle définit également le comportement de fin de manche et démarre le contrôleur.
+     * @see view.ViewJeu
+     * @see controller.ControllerJeu
      */
     public void startGame() {
         this.vue = new ViewJeu(modele);
@@ -89,8 +107,8 @@ public class Orchestrator {
         this.controleur.startGame(NOMBREDEFORMES);
     }
     /**
-     * Méthode qui renvoie la vue du jeu
-     * @see ViewJeu
+     * Méthode qui renvoie la vue du jeu.
+     * @see view.ViewJeu
      * @return la vue du jeu
      */
     public ViewJeu getVue() {
@@ -98,11 +116,10 @@ public class Orchestrator {
     }
 
     /**
-     * Méthode qui définit le comportement de fin de manche
-     * Elle ajoute un ActionListener au bouton de fin de manche
-     * celle ci est différente selon le mode de jeu
-     * @see JeuAleatoire
-     * @see JeuMulti
+     * Méthode qui définit le comportement de fin de manche.
+     * Elle ajoute un ActionListener au bouton de fin de manche, celle-ci est différente selon le mode de jeu.
+     * @see model.JeuAleatoire
+     * @see model.JeuMulti
      */
     public void setEndRoundBeaviour(){
         if(modele instanceof JeuAleatoire){
@@ -175,10 +192,10 @@ public class Orchestrator {
     }
 
     /**
-     * Méthode qui termine le jeu
-     * Elle supprime la vue du jeu de la fenêtre principale et réinitialise les références
-     * @see ViewJeu
-     * @see ViewMenu
+     * Méthode qui termine le jeu.
+     * Elle supprime la vue du jeu de la fenêtre principale et réinitialise les références.
+     * @see view.ViewJeu
+     * @see view.ViewMenu
      */
     public void endGame() {
         vue.setVisible(false);
@@ -190,7 +207,11 @@ public class Orchestrator {
         initializeMenu();
         
     }
-    
+    /**
+     * Méthode qui renvoie la moyenne des socres de la liste.
+     * @param scores Liste des scores
+     * @return La moyenne des scores
+     */
     public double averageScore(List<Double> scores) {
         int n = scores.size();
         double total = 0.;

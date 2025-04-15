@@ -5,9 +5,18 @@ import java.awt.Dimension;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
+/**
+ * Classe ViewMenu permettant de choisir le mode de jeu
+ */
 public class ViewMenu extends JPanel {
 
+    /**
+     * Bouton correspondant au jeu aléatoire
+     */
     private JButton jeu1;
+    /**
+     * Bouton correspondant au jeu multijoueur
+     */
     private JButton jeu2;
 
     /**
@@ -39,8 +48,8 @@ public class ViewMenu extends JPanel {
         return jeu1;
     }
     /**
-     * Méthode qui permet de récupérer le bouton du jeu multi
-     * @return le bouton du jeu multi
+     * Méthode qui permet de récupérer le bouton du jeu multijoueur
+     * @return le bouton du jeu multijoueur
      */
     public JButton getJeu2() {
         return jeu2;

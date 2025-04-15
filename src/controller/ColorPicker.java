@@ -5,7 +5,7 @@ import javax.swing.JColorChooser;
 import javax.swing.JPanel;
 
 /**
- * Class qui permet de controler le jeu
+ * Classe qui permet de choisir une couleur.
  */
 public class ColorPicker extends JPanel{
 
@@ -13,7 +13,7 @@ public class ColorPicker extends JPanel{
     /**
      * Méthode qui permet de choisir une couleur
      * @param initialColor Couleur initiale
-     * @return
+     * @return La couleur sélectionnée
      */
     public static Color pickColor(Color initialColor) {
         return JColorChooser.showDialog(null, "Choose a Color", initialColor);
