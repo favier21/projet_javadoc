@@ -1,0 +1,134 @@
+<project name="GuessTheShape" default="run" basedir=".">
+<property name="app.name" value="GuessTheShape"/>
+<property name="app.version" value="0.1"/>
+<property name="app.fullname" value="${app.name}-${app.version}"/>
+<property name="build.home" value="${basedir}/build"/>
+<property name="dist.home" value="${basedir}/dist"/>
+<property name="docs.home" value="${basedir}/docs"/>
+<property name="src.home" value="${basedir}/src"/>
+<property name="lib.home" value="${basedir}/lib"/>
+<property name="test.home" value="${basedir}/test"/>
+<property name="build.classe.home" value="${build.home}/classe"/>
+<property name="build.test.home" value="${build.home}/test"/>
+<property name="build.report.home" value="${build.home}/report"/>
+<property name="javac.encoding" value="UTF-8"/>
+<!--
+ ==================== Compile options =========================== 
+-->
+<property name="compile.debug" value="true"/>
+<property name="compile.deprecation" value="false"/>
+<property name="compile.optimize" value="true"/>
+<!--
+ ==================== Compilation Classpath =========================== 
+-->
+<path id="compile.classpath">
+<fileset dir="${lib.home}">
+<include name="**/*.jar"/>
+</fileset>
+</path>
+<!--
+ ==================== All Target ====================================== 
+-->
+<target name="all" depends="clean,compile" description="Clean build and dist directories, then compile"/>
+<!--
+ ==================== Clean Target ==================================== 
+-->
+<target name="clean" description="Delete old build and dist directories">
+<delete dir="${build.classe.home}"/>
+<delete dir="${build.test.home}"/>
+<delete dir="${build.report.home}"/>
+<delete dir="${build.home}"/>
+<delete dir="${dist.home}"/>
+</target>
+<!--
+ ==================== Prepare Target ================================== 
+-->
+<target name="prepare">
+<mkdir dir="${build.home}"/>
+<mkdir dir="${build.classe.home}"/>
+<mkdir dir="${build.test.home}"/>
+<mkdir dir="${build.report.home}"/>
+<mkdir dir="${dist.home}"/>
+</target>
+<!--
+ ==================== Compile Target ================================== 
+-->
+<target name="compile" depends="prepare" description="Compile Java sources">
+<javac srcdir="${src.home}" destdir="${build.classe.home}" debug="${compile.debug}" deprecation="${compile.deprecation}" optimize="${compile.optimize}" includeantruntime="false" encoding="${javac.encoding}">
+<classpath refid="compile.classpath"/>
+</javac>
+<!-- Copy application resources -->
+<copy todir="${build.classe.home}">
+<fileset dir="${src.home}" excludes="**/*.java"/>
+</copy>
+</target>
+<!--
+ ==================== Dist Target ===================================== 
+-->
+<target name="dist" depends="clean,compile,javadoc,test" description="Create binary distribution">
+<copy todir="${dist.home}/lib">
+<fileset dir="${lib.home}"/>
+</copy>
+<!-- Create application JAR file -->
+<jar jarfile="${dist.home}/${app.fullname}.jar" basedir="${build.classe.home}">
+<manifest>
+<attribute name="Main-Class" value="Play"/>
+<!--
+ <attribute name="Class-Path" value="xxxxx.jar" /> 
+-->
+</manifest>
+</jar>
+</target>
+<!--
+ ==================== Javadoc Target ================================== 
+-->
+<target name="javadoc" depends="compile" description="Create Javadoc API documentation">
+<mkdir dir="${dist.home}/docs/api"/>
+<javadoc sourcepath="${src.home}/" destdir="${dist.home}/docs/api" packagenames="*">
+<classpath>
+<fileset dir="${lib.home}">
+<include name="**/*.jar"/>
+</fileset>
+</classpath>
+</javadoc>
+</target>
+<!--
+ ==================== Run Target ================================== 
+-->
+<target name="run" depends="dist">
+<java jar="${dist.home}/${app.fullname}.jar" fork="true"/>
+</target>
+<!--
+ ==================== Compile-Test Target ==================================
+-->
+<target name="compile-test" depends="compile" description="Compilation des tests avec la lib Junit">
+<javac srcdir="${test.home}" destdir="${build.test.home}" debug="${compile.debug}" deprecation="${compile.deprecation}" optimize="${compile.optimize}" includeantruntime="false" encoding="${javac.encoding}">
+<classpath refid="compile.classpath"/>
+<classpath path="${build.classe.home}"/>
+</javac>
+</target>
+<!-- 
+===================== Test Target===================================
+-->
+<target name="test" depends="compile-test" description="Execution des test unitaires">
+<junit printsummary="yes" haltonfailure="no">
+<classpath>
+<path refid="compile.classpath"/>
+<pathelement path="${build.classe.home}"/>
+<pathelement path="${build.test.home}"/>
+</classpath>
+<formatter type="xml"/>
+<batchtest fork="yes" todir="${build.report.home}">
+<fileset dir="${build.test.home}">
+<include name="**/*Test.class"/>
+</fileset>
+</batchtest>
+</junit>
+<junitreport todir="${build.report.home}">
+<fileset dir="${build.report.home}">
+<include name="TEST-*.xml"/>
+</fileset>
+<report format="frames" todir="${build.report.home}/html"/>
+</junitreport>
+</target>
+</project>
