@@ -65,7 +65,7 @@
 <!--
  ==================== Dist Target ===================================== 
 -->
-<target name="dist" depends="clean,compile,javadoc" description="Create binary distribution">
+<target name="dist" depends="clean,compile,javadoc,test" description="Create binary distribution">
 <copy todir="${dist.home}/lib">
 <fileset dir="${lib.home}"/>
 </copy>
