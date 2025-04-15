@@ -8,7 +8,7 @@ import javax.swing.*;
 
 
 /**
- * Classe qui permet de controler le jeu.
+ * Class qui permet de controler le jeu.
  */
 public class ControllerJeu {
 
@@ -31,7 +31,6 @@ public class ControllerJeu {
      * Décrit les comportements de la souris.
      */
     private PlaceurForme placeur ;
-
 
     /**
      * Constructeur de la classe.
@@ -61,6 +60,8 @@ public class ControllerJeu {
                 placeur.setCouleur(color);
             }
         });
+
+
     }
 
     /**
@@ -80,8 +81,10 @@ public class ControllerJeu {
 
         modele.turn(nombreDeFormes);
         if(modele instanceof JeuAleatoire) {
+            placeur.lock();
             javax.swing.Timer timer = new javax.swing.Timer(TIMER, e -> {
                 modele.hideFormes();
+                placeur.unlock();
                 vue.repaint();
             });
             timer.setRepeats(false);

@@ -60,6 +60,12 @@ public class PlaceurForme extends MouseAdapter{
     private Forme placedForme;
 
     /**
+     * Verou permettant de bloquer les clics 
+     */
+    private boolean lock;
+
+
+    /**
      * Constructeur de la classe PlaceurForme.
      * @param modele Le modèle du jeu
      * @param formeSelected Le type de forme sélectionne dans le selector
@@ -74,6 +80,7 @@ public class PlaceurForme extends MouseAdapter{
         this.y = 0;
         this.x2 = 0;
         this.y2 = 0;
+        this.lock = false;
     }
 
     /**
@@ -99,6 +106,7 @@ public class PlaceurForme extends MouseAdapter{
      */
     @Override
     public void mousePressed(MouseEvent e) {
+        if(lock) return;
         if(SwingUtilities.isRightMouseButton(e)){
             Forme cliquee = modele.getFormeNear(e.getX(), e.getY());
             if(cliquee != null){
@@ -138,6 +146,7 @@ public class PlaceurForme extends MouseAdapter{
      */
     @Override
     public void mouseReleased(MouseEvent e) {
+        if(lock) return;
         // Enregistre le point de fin
         if(mouseMode.equals("move")){
             int[] center = this.placedForme.getCenter();
@@ -159,6 +168,7 @@ public class PlaceurForme extends MouseAdapter{
      */
     @Override
     public void mouseDragged(MouseEvent e) {
+        if(lock) return;
         // Met à jour le point de fin en temps réel
         switch (mouseMode) {
             case "move":
@@ -227,6 +237,19 @@ public class PlaceurForme extends MouseAdapter{
      */
     public Color getCouleur() {
         return this.couleur;
+    }
+
+    /**
+     * Verrouillage du placeur
+     */
+    public void lock(){
+        this.lock = true;
+    }
+    /**
+     * Deverrouillage du placeur
+     */
+    public void unlock(){
+        this.lock = false;
     }
 
 }

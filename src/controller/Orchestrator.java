@@ -21,6 +21,15 @@ import view.ViewMenu;
 public class Orchestrator {
 
     /**
+     * Nombre de formes maximum pouvant être créés.
+     */
+    public static int NOMBREDEFORMES = 5;
+    /**
+     * Nombre de manche à jouer
+     */
+    public static int NOMBREDEMANCHES = 5;
+
+    /**
      * Fenêtre dans laquelle le jeu est créé
      */
     private Frame frame;
@@ -39,16 +48,6 @@ public class Orchestrator {
      * Controleur du jeu
      */
     private ControllerJeu controleur;
-
-    /**
-     * Nombre de formes maximum pouvant être créés.
-     */
-    public static int NOMBREDEFORMES = 5;
-    /**
-     * Nombre de manche à jouer
-     */
-    public static int NOMBREDEMANCHES = 5;
-
 
     /**
      * Constructeur de la classe
@@ -211,7 +210,7 @@ public class Orchestrator {
         
     }
     /**
-     * Méthode qui renvoie la moyenne des scores de la liste.
+     * Méthode qui renvoie la moyenne des socres de la liste.
      * @param scores Liste des scores
      * @return La moyenne des scores
      */
