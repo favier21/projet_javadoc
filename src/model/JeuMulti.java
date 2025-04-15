@@ -172,6 +172,11 @@ public class JeuMulti extends JeuFormes{
         }
 
         if(formesUser.size()==0){
+            if(this.joueurActuel == 0){
+                scoresj1.add(0.);
+            }else{
+                scoresj2.add(0.);
+            }
             return 0;
         }
         double score = 0;

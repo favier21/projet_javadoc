@@ -41,7 +41,7 @@ public class Orchestrator {
     private ControllerJeu controleur;
 
     /**
-     * Nombre de formes maximum qu'un joueur puisse créer
+     * Nombre de formes maximum pouvant être créés.
      */
     public static int NOMBREDEFORMES = 5;
     /**
@@ -168,12 +168,15 @@ public class Orchestrator {
                             if(s == -1.){
                                 joueur1 = false;
                             }
-                            if(joueur1){
-                                scores1.add(s);
+                            else{   
+                                if(joueur1){
+                                    scores1.add(s);
+                                }
+                                else{
+                                    scores2.add(s);
+                                }
                             }
-                            else{
-                                scores2.add(s);
-                            }
+                            
 
                         }
 

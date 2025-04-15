@@ -28,6 +28,9 @@ public class ViewJeu extends JPanel implements Observer {
      */
     private final JButton boutonFin;
 
+    /**
+     * Bouton pour choisir la couleur d'une forme
+     */
     private final JButton boutonCouleur;
 
     /**

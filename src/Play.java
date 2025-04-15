@@ -7,7 +7,7 @@ public class Play{
 
         JFrame frame = new JFrame("Game of Memory");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        Orchestrator orchestrator = new Orchestrator(frame);
+        new Orchestrator(frame);
         frame.pack();
         frame.setVisible(true);
 

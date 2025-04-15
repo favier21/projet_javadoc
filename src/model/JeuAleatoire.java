@@ -222,6 +222,7 @@ public class JeuAleatoire extends JeuFormes{
      */
     public double evaluate() {
         if(formesUser.size()==0){
+            this.scores.add(0.);
             return 0;
         }
         double score = 0;
