@@ -13,10 +13,6 @@ import javax.swing.*;
 public class ControllerJeu {
 
     /**
-     * Temps d'attente avant la disparition des formes.
-     */
-    public static final int TIMER = 6000;
-    /**
      * Modèle du jeu.
      */
     private final JeuFormes modele;
@@ -30,7 +26,7 @@ public class ControllerJeu {
      * Placeur de forme.
      * Décrit les comportements de la souris.
      */
-    private PlaceurForme placeur ;
+    protected PlaceurForme placeur ;
 
     /**
      * Constructeur de la classe.
@@ -63,38 +59,5 @@ public class ControllerJeu {
 
 
     }
-
-    /**
-     * Méthode pour lancer la partie.
-     * @param nombreDeFormes Le nombre de formes à afficher
-     */
-    public void startGame(int nombreDeFormes) {
-        modele.start(nombreDeFormes);
-        launchRound(nombreDeFormes);
-    }
-
-    /**
-     * Méthode qui lance une manche et qui lance l'affichage des formes a deviner.
-     * @param nombreDeFormes Le nombre de formes à afficher
-     */
-    public void launchRound(int nombreDeFormes) {
-
-        modele.turn(nombreDeFormes);
-        if(modele instanceof JeuAleatoire) {
-            placeur.lock();
-            javax.swing.Timer timer = new javax.swing.Timer(TIMER, e -> {
-                modele.hideFormes();
-                placeur.unlock();
-                vue.repaint();
-            });
-            timer.setRepeats(false);
-            timer.start();
-        }
-        
-    }
-
-
-
-    
 
 }

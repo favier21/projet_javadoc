@@ -30,6 +30,11 @@ public class Orchestrator {
     public static int NOMBREDEMANCHES = 5;
 
     /**
+     * Temps d'attente avant la disparition des formes.
+     */
+    public static final int TIMER = 6000;
+
+    /**
      * Fenêtre dans laquelle le jeu est créé
      */
     private Frame frame;
@@ -103,7 +108,12 @@ public class Orchestrator {
         setEndRoundBeaviour();
         frame.add(this.vue);
         this.controleur = new ControllerJeu(modele, vue);
-        this.controleur.startGame(NOMBREDEFORMES);
+
+        modele.start(NOMBREDEFORMES);
+        modele.turn(NOMBREDEFORMES);
+        if(modele instanceof JeuAleatoire){
+            freeze(TIMER);
+        }
     }
     /**
      * Méthode qui renvoie la vue du jeu.
@@ -136,8 +146,9 @@ public class Orchestrator {
                     endGame();
                 }
                 else {
-                    modele.isOver();
-                    controleur.launchRound(NOMBREDEFORMES);
+                    modele.turn(NOMBREDEFORMES);
+                    
+                    freeze(TIMER);
                 }
             });
         }
@@ -145,9 +156,10 @@ public class Orchestrator {
             JeuMulti modele = (JeuMulti) this.modele;
             vue.getBoutonFin().addActionListener(e -> {
                 if(modele.getJoueurActuel() == modele.getTesteurActuel()){
-                    modele.hideFormes();
+                    freeze(TIMER);
                     modele.setJoueurActuel((modele.getJoueurActuel()+1)%2);
-                    JOptionPane.showMessageDialog(null, "C'est au tour du joueur "+ (modele.getJoueurActuel()+1) +" de jouer");
+                    JOptionPane.showMessageDialog(null, "C'est le tour du joueur "+ (modele.getJoueurActuel()+1) +", il dispose de "+TIMER/1000+" secondes pour observer");
+                    
                     
                 }
                 else{
@@ -183,12 +195,17 @@ public class Orchestrator {
                         endGame();
                     }
                     else {
-                        controleur.launchRound(NOMBREDEFORMES);
-
+                        
+                        modele.turn(NOMBREDEFORMES);
                     }
+                        
+                
+
+                    
                     modele.switchTesteur();
                     modele.setJoueurActuel(modele.getTesteurActuel());
                 }
+                
             });
         }
     }
@@ -222,6 +239,20 @@ public class Orchestrator {
 
         }
         return total / n;
+    }
+
+    /**
+     * Méthode gèle les formes actuelles.
+     * @param time, temps (en millisecondes) à attendre
+     */
+    public void freeze(int time){
+        controleur.placeur.lock();
+        javax.swing.Timer timer = new javax.swing.Timer(time, t -> {
+            modele.hideFormes();
+            controleur.placeur.unlock();
+        });
+        timer.setRepeats(false);
+        timer.start();
     }
     
 }

@@ -239,7 +239,7 @@ public class JeuMulti extends JeuFormes{
      * @param forme La forme à supprimer
      */
     public void deleteForme(Forme forme){
-        if(this.testeurActuel == 0){
+        if(this.joueurActuel == 0){
             formesj1.remove(forme);
         }else{
             formesj2.remove(forme);
