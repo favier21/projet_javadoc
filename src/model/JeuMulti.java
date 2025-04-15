@@ -171,6 +171,14 @@ public class JeuMulti extends JeuFormes{
             formesUser = new ArrayList<>(formesj1);
         }
 
+        if(formesOriginales.size()==0){
+            if(this.joueurActuel == 0){
+                scoresj1.add(100.);
+            }else{
+                scoresj2.add(100.);
+            }
+            return 100;
+        }
         if(formesUser.size()==0){
             if(this.joueurActuel == 0){
                 scoresj1.add(0.);
