@@ -97,8 +97,8 @@ public class ViewJeu extends JPanel implements Observer {
         return boutonFin;
     }
         /**
-     * Getter du bouton Fin
-     * @return le bouton fin
+     * Getter du bouton pour choisir la couleur de la forme
+     * @return le bouton pour choisir la couleur de la forme
      */
     public JButton getBoutonCouleur() {
         return boutonCouleur;

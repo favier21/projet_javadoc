@@ -211,7 +211,7 @@ public class Orchestrator {
         
     }
     /**
-     * Méthode qui renvoie la moyenne des socres de la liste.
+     * Méthode qui renvoie la moyenne des scores de la liste.
      * @param scores Liste des scores
      * @return La moyenne des scores
      */

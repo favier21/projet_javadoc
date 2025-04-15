@@ -8,7 +8,7 @@ import javax.swing.*;
 
 
 /**
- * Class qui permet de controler le jeu.
+ * Classe qui permet de controler le jeu.
  */
 public class ControllerJeu {
 
